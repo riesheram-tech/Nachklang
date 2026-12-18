@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nachklang</title>
+<meta name="claude:search" content="Startseite von Nachklang, einer Scrollytelling-Geschichte über das Verschwinden der 190 Brutvogelarten Hessens, erzählt von einer Amsel. Man wählt selbst eines von drei Kapiteln; darunter stehen Anleitung, Zahlen der Roten Liste, die Szenario-Regel, Gründe und alle Quellen der Vogelstimmen, die dieselbe Geschichte in je einer anderen Darstellungsform zeigen: Wellen, Schwärme und ein drittes, noch offenes Kapitel. Schwarzer Raum mit kleinen bewegten Vorschauen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap" rel="stylesheet">
+<style>
+/* Startseite: dieselbe Geschichte, drei Darstellungsformen; man wählt selbst */
+:root{color-scheme:dark;--bg:#000;--ink:#ebe8e2;--dim:rgba(235,232,226,.58);--warm:#fff3dc}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid #7fb6ff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:clamp(48px,10vh,110px) max(4vw,16px) 36px;text-align:center}
+h1{margin:0;font:italic 300 clamp(56px,9vw,112px)/1 Newsreader,Georgia,serif}
+header p{margin:18px auto 0;max-width:46ch;color:var(--dim)}
+</style>
+<header>
+  <h1>Nachklang</h1>
+  <p>Ich bin eine Amsel. Ich erzähle dir, wie es um mich herum leiser wurde. Dreimal, auf drei Arten. Wo willst du anfangen?</p>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px) 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
+.ch{position:relative;display:flex;flex-direction:column;text-decoration:none;border:1px solid rgba(255,255,255,.14);border-radius:18px;overflow:hidden;background:#050505;transition:border-color .3s,transform .3s}
+.ch:hover{border-color:rgba(255,255,255,.4);transform:translateY(-3px)}
+.ch canvas{display:block;width:100%;aspect-ratio:4/3;background:#000}
+.ch div{padding:18px 20px 22px}
+.ch small{display:block;font-size:13px;color:var(--dim)}
+.ch h2{margin:4px 0 6px;font:italic 300 clamp(30px,3vw,38px)/1.1 Newsreader,Georgia,serif}
+.ch p{margin:0;font-size:15px;color:var(--dim)}
+.ch.open{border-style:dashed}
+footer{text-align:center;color:var(--dim);font-size:13px;padding:0 16px 40px}
+</style>
+<main>
+  <a class="ch" href="kapitel-1.html">
+    <canvas data-v="rings" aria-hidden="true"></canvas>
+    <div><small>Kapitel 1</small><h2>Wellen</h2><p>Jede Art ist ein Ring um die Amsel. Singt ein Vogel, läuft eine Welle nach außen. Mit jedem Verlust wird es stiller.</p></div>
+  </a>
+  <a class="ch" href="kapitel-2.html">
+    <canvas data-v="dots" aria-hidden="true"></canvas>
+    <div><small>Kapitel 2</small><h2>Schwärme</h2><p>Jede Art ist ein Schwarm aus Lichtpunkten, die Familien fliegen zusammen. Einer nach dem anderen erlischt.</p></div>
+  </a>
+  <a class="ch open" href="kapitel-3.html">
+    <canvas data-v="open" aria-hidden="true"></canvas>
+    <div><small>Kapitel 3</small><h2>Noch offen</h2><p>Die dritte Darstellungsform entsteht gerade.</p></div>
+  </a>
+</main>
+<a class="more" href="#zuhoeren">Wie es funktioniert, worauf es beruht ↓</a>
+
+<style>
+.more{display:block;width:max-content;margin:0 auto 72px;color:var(--dim);font-size:14px;text-decoration:none;border-bottom:1px solid rgba(235,232,226,.3);padding-bottom:2px}
+.more:hover{color:var(--ink)}
+section{max-width:1240px;margin:0 auto;padding:72px max(4vw,16px);border-top:1px solid rgba(255,255,255,.1)}
+section h2{margin:0 0 12px;font:italic 300 clamp(32px,4.2vw,52px)/1.05 Newsreader,Georgia,serif;max-width:22ch}
+section>p{margin:0 0 36px;max-width:62ch;color:var(--dim);font-size:17px}
+.lead{color:var(--ink)!important}
+</style>
+
+<section id="zuhoeren">
+  <style>
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:28px;list-style:none;margin:0;padding:0}
+  .steps li{border-top:1px solid rgba(255,255,255,.25);padding-top:18px}
+  .steps b{display:block;font-weight:500;font-size:17px;margin-bottom:4px}
+  .steps span{color:var(--dim);font-size:15px}
+  .steps i{display:block;height:40px;margin-bottom:14px}
+  </style>
+  <h2>So hörst du zu</h2>
+  <p>Jedes Kapitel ist ein Spaziergang durch 173 Jahre. Du brauchst nur dein Ohr und eine Hand.</p>
+  <ol class="steps">
+    <li><i><svg viewBox="0 0 60 40" width="60" height="40" fill="none" stroke="#ebe8e2" stroke-width="1.4"><path d="M12 30v-8a18 18 0 0 1 36 0v8"/><rect x="8" y="24" width="8" height="12" rx="3"/><rect x="44" y="24" width="8" height="12" rx="3"/></svg></i><b>Kopfhörer auf</b><span>Jede Art singt mit ihrer echten Stimme, links und rechts im Raum verteilt. Über Lautsprecher geht viel verloren.</span></li>
+    <li><i><svg viewBox="0 0 60 40" width="60" height="40" fill="none" stroke="#ebe8e2" stroke-width="1.4"><rect x="22" y="3" width="16" height="30" rx="8"/><path d="M30 9v6"/><path d="M48 12v18m-4-4 4 4 4-4" /></svg></i><b>Scrollen ist Zeit</b><span>Von 1950 über heute bis 2123. Je weiter du scrollst, desto stiller wird es um die Amsel.</span></li>
+    <li><i><svg viewBox="0 0 60 40" width="60" height="40" fill="none" stroke="#ebe8e2" stroke-width="1.4"><circle cx="30" cy="20" r="6"/><circle cx="30" cy="20" r="12" opacity=".5"/><circle cx="30" cy="20" r="18" opacity=".25"/></svg></i><b>Klicken holt eine Stimme nach vorn</b><span>Ein Klick auf eine Linie oder einen Schwarm macht diese Art lauter und alle anderen leiser. Noch ein Klick, und der Chor ist zurück.</span></li>
+  </ol>
+</section>
+
+<section id="zahlen">
+  <style>
+  .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:24px;margin-bottom:40px}
+  .figs b{display:block;font-weight:300;font:italic 300 clamp(52px,7vw,88px)/1 Newsreader,Georgia,serif}
+  .figs span{color:var(--dim);font-size:15px}
+  .bar{display:flex;height:44px;border-radius:6px;overflow:hidden;gap:2px}
+  .bar div{height:100%}
+  .key{display:flex;flex-wrap:wrap;gap:10px 24px;margin:16px 0 0;padding:0;list-style:none;font-size:14px;color:var(--dim)}
+  .key li{display:flex;align-items:center;gap:8px}
+  .key i{width:10px;height:10px;border-radius:50%}
+  .key em{font-style:normal;color:var(--ink)}
+  .src{margin-top:18px;font-size:13px;color:var(--dim)}
+  </style>
+  <h2>Mehr als die Hälfte steht auf der Roten Liste</h2>
+  <p>In Hessen brüten regelmäßig 190 Vogelarten. Die Rote Liste von 2023 sagt, wie es um jede einzelne steht. Die Farben in den Kapiteln kommen genau von hier.</p>
+  <div class="figs">
+    <div><b>190</b><span>Brutvogelarten in Hessen, jede ist in den Kapiteln eine Linie oder ein Schwarm</span></div>
+    <div><b>29</b><span>davon sind schon ausgestorben oder verschollen, sechs erst seit 2014</span></div>
+    <div><b style="color:#ff5c6c">55 %</b><span>stehen auf der Roten Liste, mit Vorwarnliste rund 60 %</span></div>
+  </div>
+  <div class="bar" id="bar" role="img" aria-label="190 Arten nach Gefährdung: 29 ausgestorben, 27 vom Aussterben bedroht, 14 stark gefährdet, 21 gefährdet, 13 extrem selten, 11 Vorwarnliste, 75 ungefährdet"></div>
+  <ul class="key" id="key"></ul>
+  <div class="src">Quelle: Rote Liste der bestandsgefährdeten Brutvogelarten Hessens, 11. Fassung, HLNUG und HGON 2023</div>
+</section>
+
+<section id="szenario">
+  <style>
+  .tl{position:relative;height:64px;margin:8px 0 28px}
+  .tl .past{position:absolute;left:0;top:20px;height:0;border-top:2px solid var(--ink)}
+  .tl .fut{position:absolute;right:0;top:20px;height:0;border-top:2px dashed rgba(235,232,226,.45)}
+  .tl span{position:absolute;top:32px;transform:translateX(-50%);font-size:13px;color:var(--dim);white-space:nowrap}
+  .tl s{position:absolute;top:15px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--warm);text-decoration:none}
+  .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+  .two h3{margin:0 0 6px;font-weight:500;font-size:17px}
+  .two p{margin:0;color:var(--dim);font-size:15px}
+  </style>
+  <h2>Bis heute sind es Daten, danach ein Gedankenexperiment</h2>
+  <p>Die Geschichte reicht weiter als die Messungen. Damit du weißt, was du siehst:</p>
+  <div class="tl" aria-hidden="true"><div class="past" style="width:42.2%"></div><div class="fut" style="width:57.8%"></div><s style="left:42.2%"></s><span style="left:0;transform:none">1950</span><span style="left:42.2%">2023 · heute</span><span style="left:100%;transform:translateX(-100%)">2123</span></div>
+  <div class="two">
+    <div><h3>1950 bis 2023: gemessen</h3><p>Gefährdung, Häufigkeit und Bestandstrend jeder Art stammen aus der Roten Liste. Wann die früh ausgestorbenen Arten verschwanden, ist vereinfacht über 1950 bis 1997 verteilt.</p></div>
+    <div><h3>2023 bis 2123: angenommen</h3><p>Wir tun so, als ginge es weiter wie bisher: Alle 20 Jahre rutscht jede Art eine Gefährdungsstufe tiefer. Das ist keine Prognose. Es zeigt, wohin die Richtung führt, wenn sich nichts ändert.</p></div>
+  </div>
+</section>
+
+<section id="warum">
+  <style>
+  .causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;border-radius:12px;overflow:hidden}
+  .causes div{background:#0b0b0b;padding:22px}
+  .causes b{display:block;font-weight:500;margin-bottom:4px}
+  .causes span{color:var(--dim);font-size:15px}
+  .hope{margin-top:36px;padding-left:18px;border-left:2px solid #7ee0c8;max-width:62ch;color:var(--dim)}
+  .hope b{color:var(--ink);font-weight:500}
+  </style>
+  <h2>Warum es stiller wird</h2>
+  <p>Erst nach dem Zuhören, wenn du willst. Der Bericht zur Roten Liste nennt vor allem diese Gründe:</p>
+  <div class="causes">
+    <div><b>Felder ohne Platz</b><span>Intensive Landwirtschaft, zu viel Stickstoff, Folien über den Äckern. Die Feldlerche hat sich in 25 Jahren mehr als halbiert.</span></div>
+    <div><b>Wiesen, die zu früh gemäht werden</b><span>Gelege am Boden werden ausgemäht, feuchte Wiesen fehlen. Darunter leidet zum Beispiel der Kiebitz.</span></div>
+    <div><b>Städte ohne Nischen</b><span>Versiegelung, Schottergärten und sanierte Fassaden nehmen Türkentaube, Gartenrotschwanz und Stieglitz ihre Plätze.</span></div>
+    <div><b>Trockenheit</b><span>Der Klimawandel trifft Wald- und Gewässerarten, die ohnehin selten sind: Auen fallen trocken, Wälder sterben.</span></div>
+  </div>
+  <p class="hope"><b>Es geht auch andersherum.</b> Wo Naturschutz, Landwirtschaft und Behörden zusammenarbeiten, erholen sich Kiebitz, Rebhuhn, Braunkehlchen und Grauammer regional wieder.</p>
+</section>
+
+<section id="quellen">
+  <style>
+  details{border-top:1px solid rgba(255,255,255,.14);padding:16px 0}
+  summary{cursor:pointer;font-size:17px;min-height:32px}
+  #cred{columns:3 260px;column-gap:32px;margin:16px 0 0;padding:0;list-style:none;font-size:13px;color:var(--dim)}
+  #cred li{break-inside:avoid;margin-bottom:4px}
+  #cred b{font-weight:500;color:var(--ink)}
+  #cred a{text-decoration:none;border-bottom:1px solid rgba(235,232,226,.25)}
+  .about{margin-top:48px;color:var(--dim);font-size:15px;max-width:62ch}
+  .about b{color:var(--ink);font-weight:400;font:italic 300 26px/1.2 Newsreader,Georgia,serif;display:block;margin-bottom:8px}
+  </style>
+  <h2>Stimmen und Quellen</h2>
+  <p>Alle 190 Stimmen sind echte Aufnahmen von Menschen, die mit Mikrofon draußen waren. Sie stehen auf xeno-canto unter Creative-Commons-Lizenz. Für die Kapitel wurden sie gekürzt, entrauscht und in der Lautstärke angeglichen.</p>
+  <details><summary>Alle Aufnahmen mit Namen und Lizenz</summary><ul id="cred"></ul></details>
+  <details><summary>Daten</summary><p style="color:var(--dim);margin:12px 0 0;max-width:62ch">Rote Liste der bestandsgefährdeten Brutvogelarten Hessens, 11. Fassung (HLNUG, HGON, 2023): Gefährdungskategorie, Häufigkeitsklasse und 25-Jahres-Trend jeder Art. Familien sind volkstümlich zusammengefasst; die Zahl der Punkte folgt der Häufigkeitsklasse, nicht der genauen Zahl der Brutpaare.</p></details>
+  <div class="about"><b>„Wir haben eine Welt gebaut, die nur noch für uns funktioniert.“</b>Nachklang ist ein Semesterprojekt von Maria im Kurs Informationsdesign zum Thema Transformation, Wintersemester 2026/27.</div>
+</section>
+<footer>Nachklang · Kopfhörer auf</footer>
+
+<script>
+{
+const TAU=Math.PI*2,RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const COL=[[255,92,108],[255,146,72],[255,201,74],[222,228,240],[150,210,255],[160,240,200]];
+let seed=5;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+const views=[...document.querySelectorAll('canvas[data-v]')].map(cv=>{
+  const v={cv,ctx:cv.getContext('2d'),kind:cv.dataset.v,items:[]};
+  if(v.kind==='rings')for(let i=0;i<26;i++)v.items.push({r:(i+1)/27,k:2+Math.floor(rnd()*6),om:(rnd()-.5)*.6,ph:rnd()*TAU,c:COL[Math.floor(rnd()*COL.length)],e:rnd()});
+  if(v.kind==='dots')for(let f=0;f<7;f++){const g={x:.15+rnd()*.7,y:.18+rnd()*.64,a:rnd()*TAU,c:COL[f%COL.length],d:[]};for(let i=0;i<14;i++)g.d.push({ox:rnd()*2-1,oy:rnd()*2-1,ph:rnd()*TAU});v.items.push(g)}
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,2);v.w=cv.clientWidth;v.h=cv.clientHeight;cv.width=v.w*d;cv.height=v.h*d;v.ctx.setTransform(d,0,0,d,0,0)};
+  new ResizeObserver(fit).observe(cv);fit();return v});
+function draw(t){
+  for(const v of views){const{ctx,w,h}=v;ctx.globalCompositeOperation='source-over';ctx.fillStyle='#000';ctx.fillRect(0,0,w,h);ctx.globalCompositeOperation='lighter';
+    const cx=w/2,cy=h/2,M=Math.min(w,h);
+    if(v.kind==='rings'){const front=(t*.12)%1.6;
+      v.items.forEach((s,i)=>{const R=M*.06+s.r*Math.hypot(w,h)*.48,fl=Math.exp(-((s.r-front)**2)/.004);
+        ctx.strokeStyle=`rgba(${s.c},${(.12+.25*s.e)*(1+2*fl)})`.replace('rgba(','rgba(');ctx.strokeStyle=`rgba(${s.c[0]},${s.c[1]},${s.c[2]},${Math.min(1,(.12+.25*s.e)*(1+2*fl))})`;
+        ctx.lineWidth=.8;ctx.beginPath();for(let j=0;j<=90;j++){const a=j/90*TAU,r=R+(2+fl*3)*Math.sin(s.k*a+t*s.om+s.ph)+fl*2;const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r;j?ctx.lineTo(x,y):ctx.moveTo(x,y)}ctx.stroke()});
+      dot(ctx,cx,cy,t)}
+    if(v.kind==='dots'){v.items.forEach((g,gi)=>{g.a+=Math.sin(t*.2+gi)*.004;g.x+=Math.cos(g.a)*.0006;g.y+=Math.sin(g.a)*.0005;if(g.x<.1||g.x>.9)g.a=Math.PI-g.a;if(g.y<.12||g.y>.88)g.a=-g.a;
+        const R=M*.09;for(const d of g.d){const x=g.x*w+d.ox*R+Math.sin(t*.5+d.ph)*R*.3,y=g.y*h+d.oy*R*.7+Math.cos(t*.4+d.ph)*R*.2,b=.6+.4*Math.sin(t+d.ph);
+          ctx.fillStyle=`rgba(${g.c[0]},${g.c[1]},${g.c[2]},${.12*b})`;ctx.beginPath();ctx.arc(x,y,7,0,TAU);ctx.fill();
+          ctx.fillStyle=`rgba(${g.c[0]},${g.c[1]},${g.c[2]},${.9*b})`;ctx.beginPath();ctx.arc(x,y,1.8,0,TAU);ctx.fill()}});
+      dot(ctx,cx,cy,t)}
+    if(v.kind==='open'){ctx.strokeStyle='rgba(235,232,226,.16)';ctx.setLineDash([3,6]);ctx.lineWidth=1;for(let i=1;i<4;i++){ctx.beginPath();ctx.arc(cx,cy,M*.12*i*(1+.03*Math.sin(t*.6+i)),0,TAU);ctx.stroke()}ctx.setLineDash([]);dot(ctx,cx,cy,t)}
+  }
+  if(!RM)requestAnimationFrame(n=>draw(n/1000))}
+function dot(ctx,x,y,t){const br=1+.1*Math.sin(t*.9),g=ctx.createRadialGradient(x,y,0,x,y,20*br);g.addColorStop(0,'rgba(255,243,220,.5)');g.addColorStop(1,'rgba(255,243,220,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,20*br,0,TAU);ctx.fill();ctx.fillStyle='#fff3dc';ctx.beginPath();ctx.arc(x,y,3*br,0,TAU);ctx.fill()}
+draw(0);
+}
+
+{
+const C=[['Ausgestorben',29,'#d9d4cc'],['Vom Aussterben bedroht',27,'#ff5c6c'],['Stark gefährdet',14,'#ff9248'],['Gefährdet',21,'#ffd166'],['Extrem selten',13,'#c5a3ff'],['Vorwarnliste',11,'#7ee0c8'],['Ungefährdet',75,'#8fb4ff']];
+document.getElementById('bar').innerHTML=C.map(c=>`<div style="flex:${c[1]};background:${c[2]}" title="${c[0]}: ${c[1]}"></div>`).join('');
+document.getElementById('key').innerHTML=C.map(c=>`<li><i style="background:${c[2]}"></i>${c[0]} <em>${c[1]}</em></li>`).join('');
+const CR=[["Alpenbirkenzeisig","646274","Mr Mark Shorten","BY-NC-SA 4.0"],["Amsel","1197589","Amselforscher","BY-NC-SA 4.0"],["Amsel (zweite Stimme)","1197589","Amselforscher","BY-NC-SA 4.0"],["Auerhuhn","1161513","Aku Kalliomäki","BY-NC-SA 4.0"],["Bachstelze","659807","Micha Luhn","BY-NC-SA 4.0"],["Baumfalke","652042","Lukas Pelikan","BY-NC-SA 4.0"],["Baumpieper","649140","Markus Jacobs","BY-NC-SA 4.0"],["Bekassine","922572","Markus Jacobs","BY-NC-SA 4.0"],["Beutelmeise","902668","Stephan Risch","BY-NC-SA 4.0"],["Bienenfresser","817048","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Birkhuhn","1165128","Zsombor Károlyi","BY-NC-SA 4.0"],["Blaukehlchen","899983","Jörgen Pisch","BY-NC-SA 4.0"],["Blaumeise","1103110","Jens Schöller","BY-NC-SA 4.0"],["Blauracke","903182","Stanislas Wroza","BY-NC-SA 4.0"],["Bluthänfling","666347","Bastian Forkel","BY-NC-SA 4.0"],["Blässhuhn","1097651","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Brachpieper","1151536","András Schmidt","BY-NC-SA 4.0"],["Brachvogel","379284","Timo Schnabel","BY-NC-SA 4.0"],["Braunkehlchen","915278","Kalle Nibbenhagen","BY-NC-SA 4.0"],["Buchfink","1138259","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Buntspecht","1091736","Jens Schöller","BY-NC-SA 4.0"],["Dohle","786964","Johannes Worona","BY-NC-SA 4.0"],["Dorngrasmücke","1100250","Kalle Nibbenhagen","BY-NC-SA 4.0"],["Drosselrohrsänger","1135472","Jens Schöller","BY-NC-SA 4.0"],["Eichelhäher","1075235","Lars Lachmann","BY-NC-SA 4.0"],["Eisvogel","581603","Regina Eidner","BY-NC-SA 4.0"],["Elster","1043581","Johannes Worona","BY-NC-SA 4.0"],["Erlenzeisig","453138","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Feldlerche","1094212","Jens Schöller","BY-NC-SA 4.0"],["Feldschwirl","1103085","Jens Schöller","BY-NC-SA 4.0"],["Feldsperling","1133464","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Fichtenkreuzschnabel","1190225","Lars Edenius","BY-NC-SA 4.0"],["Fischadler","573484","Manuel Grosselet","BY-NC-SA 4.0"],["Fitis","1187288","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Flussregenpfeifer","1106059","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Flussseeschwalbe","143034","Golo Peters","BY-NC-SA 3.0"],["Flussuferläufer","1189226","Rojin Maharjan","BY-NC-SA 4.0"],["Gartenbaumläufer","700488","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Gartengrasmücke","932071","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Gartenrotschwanz","809079","Regina Eidner","BY-NC-SA 4.0"],["Gebirgsstelze","787396","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Gelbspötter","729299","Bastian Forkel","BY-NC-SA 4.0"],["Gimpel","377651","Timo Schnabel","BY-NC-SA 4.0"],["Girlitz","1139049","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Goldammer","1104717","Jens Schöller","BY-NC-SA 4.0"],["Grauammer","650751","Stephan Risch","BY-NC-SA 4.0"],["Graugans","1103968","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Graureiher","741306","NEVILLE MADON","BY-NC-SA 4.0"],["Grauschnäpper","802883","Lars Edenius","BY-NC-SA 4.0"],["Grauspecht","1105440","Andrea Meltzer","BY-NC-SA 4.0"],["Grünfink","380224","Timo Schnabel","BY-NC-SA 4.0"],["Grünspecht","795519","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Gänsesäger","1168283","Stanislas Wroza","BY-NC-SA 4.0"],["Habicht","1075227","Lars Lachmann","BY-NC-SA 4.0"],["Halsbandschnäpper","655679","W. Agster","BY-NC-SA 4.0"],["Haselhuhn","1106347","Lars Edenius","BY-NC-SA 4.0"],["Haubenlerche","1134794","Stanislas Wroza","BY-NC-SA 4.0"],["Haubenmeise","380214","Timo Schnabel","BY-NC-SA 4.0"],["Haubentaucher","1134998","Stanislas Wroza","BY-NC-SA 4.0"],["Hausrotschwanz","1093156","Jens Schöller","BY-NC-SA 4.0"],["Haussperling","1096343","Johannes Worona","BY-NC-SA 4.0"],["Heckenbraunelle","983181","Jorge Leitão","BY-NC-SA 4.0"],["Heidelerche","1105466","Jens Schöller","BY-NC-SA 4.0"],["Heringsmöwe","734575","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Hohltaube","1138083","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Höckerschwan","797609","Jorge Leitão","BY-NC-SA 4.0"],["Kampfläufer","1190953","Petter Westberg","BY-NC-SA 4.0"],["Karmingimpel","845029","Lukas Thiess","BY-NC-SA 4.0"],["Kernbeißer","363825","Timo Schnabel","BY-NC-SA 4.0"],["Kiebitz","1094240","Jens Schöller","BY-NC-SA 4.0"],["Klappergrasmücke","1006515","Franck Hollander","BY-NC-SA 4.0"],["Kleiber","1185222","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Kleinspecht","550870","Markus Jacobs","BY-NC-SA 4.0"],["Kleinsumpfhuhn","1106816","Jonas Olson","BY-NC-SA 4.0"],["Knäkente","715889","brickegickel","BY-NC-SA 4.0"],["Kohlmeise","1091980","Jens Schöller","BY-NC-SA 4.0"],["Kolbenente","404318","Pascal Christe","BY-NC-SA 4.0"],["Kolkrabe","929702","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Kormoran","921160","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Kornweihe","973843","Robin et Julien SOURIOU","BY-NC-SA 4.0"],["Krickente","1168469","Stanislas Wroza","BY-NC-SA 4.0"],["Kuckuck","421042","Sonnenburg","BY-NC-SA 4.0"],["Lachmöwe","637819","Regina Eidner","BY-NC-SA 4.0"],["Löffelente","501879","Olivier SWIFT","BY-NC-SA 4.0"],["Mauersegler","577759","Annette Hamann","BY-NC-SA 4.0"],["Mehlschwalbe","1175786","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Misteldrossel","782761","brickegickel","BY-NC-SA 4.0"],["Mittelmeermöwe","831804","Johannes Dag Mayer","BY-NC-SA 4.0"],["Mittelspecht","999134","Lars","BY-NC-SA 4.0"],["Mäusebussard","1019332","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Mönchsgrasmücke","1198755","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Nachtigall","1106212","Jens Schöller","BY-NC-SA 4.0"],["Nachtreiher","1160373","Matthias Keller","BY 4.0"],["Nachtschwalbe","359355","Franz Lindinger","BY-NC-SA 4.0"],["Neuntöter","799948","Franck Hollander","BY-NC-SA 4.0"],["Orpheusspötter","654671","Lukas Thiess","BY-NC-SA 4.0"],["Ortolan","648861","Markus Jacobs","BY-NC-SA 4.0"],["Pirol","660616","brickegickel","BY-NC-SA 4.0"],["Purpurreiher","1195201","MILLON Xavier","BY-NC-SA 4.0"],["Rabenkrähe","530807","Jarek Matusiak","BY-NC-SA 4.0"],["Raubwürger","1197482","Petter Westberg","BY-NC-SA 4.0"],["Rauchschwalbe","1043386","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Raufußkauz","1097665","Dag Österlund","BY-NC-SA 4.0"],["Rebhuhn","508594","Mathieu Waldeck","BY-NC-SA 4.0"],["Reiherente","1085464","Timo Roeke","BY-NC-SA 4.0"],["Ringdrossel","309783","Johannes Honold","BY-NC-SA 4.0"],["Ringeltaube","380502","Timo Schnabel","BY-NC-SA 4.0"],["Rohrammer","1186213","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Rohrdommel","981988","Stanley Baldauf","BY-NC-SA 4.0"],["Rohrschwirl","1145616","Manuel Grosselet","BY-NC-SA 4.0"],["Rohrweihe","608661","Jarek Matusiak","BY-NC-SA 4.0"],["Rothalstaucher","1168814","Stanislas Wroza","BY-NC-SA 4.0"],["Rothuhn","1173295","David Darrell-Lambert","BY-NC-SA 4.0"],["Rotkehlchen","1097262","Jens Schöller","BY-NC-SA 4.0"],["Rotkopfwürger","1161107","João Ferreira Tomás","BY-NC-SA 4.0"],["Rotmilan","891740","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Saatkrähe","1103175","Jens Schöller","BY-NC-SA 4.0"],["Schilfrohrsänger","694960","Jens Schöller","BY-NC-SA 4.0"],["Schlagschwirl","845032","Lukas Thiess","BY-NC-SA 4.0"],["Schlangenadler","727570","Leconte Michel","BY-NC-SA 4.0"],["Schleiereule","1084375","Lars Burnus","BY-NC-SA 4.0"],["Schnatterente","679027","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Schwanzmeise","645359","Regina Eidner","BY-NC-SA 4.0"],["Schwarzhalstaucher","376211","Ralf Wendt","BY-NC-SA 4.0"],["Schwarzkehlchen","714344","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Schwarzmilan","1106035","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Schwarzspecht","780031","Markus Jacobs","BY-NC-SA 4.0"],["Schwarzstirnwürger","904703","David Darrell-Lambert","BY-NC-SA 4.0"],["Schwarzstorch","254678","Jarek Matusiak","BY-NC-SA 4.0"],["Singdrossel","1185218","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Sommergoldhähnchen","1104729","Jens Schöller","BY-NC-SA 4.0"],["Sperber","721201","Franz Lindinger","BY-NC-SA 4.0"],["Sperlingskauz","1058371","Lars Edenius","BY-NC-SA 4.0"],["Spießente","1167242","Stanislas Wroza","BY-NC-SA 4.0"],["Star","1092225","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Steinkauz","815734","Franz Lindinger","BY-NC-SA 4.0"],["Steinrötel","1137660","Xavier Riera","BY-NC-SA 4.0"],["Steinschmätzer","911965","Leo","BY-NC-SA 4.0"],["Steinsperling","1097861","Stanislas Wroza","BY-NC-SA 4.0"],["Steppenmöwe","508259","Paul Ehlers","BY-NC-SA 4.0"],["Stieglitz","685910","W. Agster","BY-NC-SA 4.0"],["Stockente","433108","Aladdin","BY-NC-SA 4.0"],["Sumpfmeise","983198","Jorge Leitão","BY-NC-SA 4.0"],["Sumpfohreule","1166000","Mike Douglas","BY-NC-SA 4.0"],["Sumpfrohrsänger","1073280","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Tafelente","797798","Alan Dalton","BY-NC-SA 4.0"],["Tannenhäher","433477","Lukas Thiess","BY-NC-SA 4.0"],["Tannenmeise","1092922","Jens Schöller","BY-NC-SA 4.0"],["Teichhuhn","912011","Bastian Forkel","BY-NC-SA 4.0"],["Teichrohrsänger","1137304","Jens Schöller","BY-NC-SA 4.0"],["Trauerschnäpper","803606","Chèvremont Fabian","BY-NC-SA 4.0"],["Trauerseeschwalbe","731269","brickegickel","BY-NC-SA 4.0"],["Triel","1177881","Alessandro Ghiggi","BY-NC-SA 4.0"],["Turmfalke","1158092","Johannes Dag Mayer","BY-NC-SA 4.0"],["Turteltaube","664104","Markus Jacobs","BY-NC-SA 4.0"],["Tüpfelsumpfhuhn","413438","Regina Eidner","BY-NC-SA 4.0"],["Türkentaube","378736","Timo Schnabel","BY-NC-SA 4.0"],["Uferschnepfe","1094250","Jens Schöller","BY-NC-SA 4.0"],["Uferschwalbe","826721","Esperanza Poveda","BY-NC-SA 4.0"],["Uhu","779442","Stephan Börnecke","BY-NC-SA 4.0"],["Wacholderdrossel","174409","Michele Peron","BY-NC-SA 4.0"],["Wachtel","1080006","Jochen Völlm","BY-NC-SA 4.0"],["Wachtelkönig","741318","Tim Korschefsky","BY-NC-SA 4.0"],["Waldbaumläufer","591238","Jarek Matusiak","BY-NC-SA 4.0"],["Waldkauz","973967","Jakob Neuenschwander","BY-NC-SA 4.0"],["Waldlaubsänger","1200277","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Waldohreule","737571","W. Agster","BY-NC-SA 4.0"],["Waldschnepfe","1151784","Aku Kalliomäki","BY-NC-SA 4.0"],["Waldwasserläufer","488381","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Wanderfalke","133325","Lars Lachmann","BY-NC-SA 3.0"],["Wasseramsel","464807","Jorge Leitão","BY-NC-SA 4.0"],["Wasserralle","911217","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Weidenmeise","1011010","Stephan Börnecke","BY-NC-SA 4.0"],["Weißstorch","833263","Johannes Dag Mayer","BY-NC-SA 4.0"],["Wendehals","919143","Markus Jacobs","BY-NC-SA 4.0"],["Wespenbussard","1027226","Mathieu Franzkeit","BY-NC-SA 4.0"],["Wiedehopf","917761","Regina Eidner","BY-NC-SA 4.0"],["Wiesenpieper","428856","Lukas Thiess","BY-NC-SA 4.0"],["Wiesenschafstelze","758573","W. Agster","BY-NC-SA 4.0"],["Wiesenweihe","1075280","Stanislas Wroza","BY-NC-SA 4.0"],["Wintergoldhähnchen","384549","Timo Schnabel","BY-NC-SA 4.0"],["Würgfalke","1094307","András Schmidt","BY-NC-SA 4.0"],["Zaunammer","736869","Lukas Thiess","BY-NC-SA 4.0"],["Zaunkönig","1075414","Lars Lachmann","BY-NC-SA 4.0"],["Zilpzalp","1103429","Jens Schöller","BY-NC-SA 4.0"],["Zippammer","1174798","Bo Shunqi 薄顺奇","BY-NC-SA 4.0"],["Zwergdommel","798942","Bastian Forkel","BY-NC-SA 4.0"],["Zwergohreule","662016","Lukas Thiess","BY-NC-SA 4.0"],["Zwergseeschwalbe","910272","brickegickel","BY-NC-SA 4.0"],["Zwergsumpfhuhn","1185102","Sébastien Reeber","BY-NC-SA 4.0"],["Zwergtaucher","1093939","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"]];
+const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('cred').innerHTML=CR.map(([n,xc,who,lic])=>`<li><b>${esc(n)}</b> · ${esc(who)} · <a href="https://xeno-canto.org/${esc(xc)}">XC${esc(xc)}</a> · CC ${esc(lic)}</li>`).join('');
+}
+</script>
+</body>
+</html>

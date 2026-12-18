@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nachklang – Kapitel 1: Wellen</title>
+<meta name="claude:search" content="Kapitel 1 von Nachklang, einer Scrollytelling-Geschichte über das Verschwinden der Brutvögel Hessens, erzählt von einer Amsel. Jede Art ist ein schwingender Ring um die Amsel, beim Scrollen von 1950 bis 2123 verstummen sie. Mit echten Vogelstimmen; ein Klick auf einen Ring hebt seine Stimme hervor.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap" rel="stylesheet">
+<style>
+/* VOICE: still, nachdenklich, ein Abschied, kein Alarm
+   IDEA: alle Vogelarten sind Plasma-Blüten, über leuchtende Fäden zu einem einzigen Organismus verbunden; Wellen laufen hindurch; je mehr fehlen, desto brüchiger wird er, bis er zerfällt
+   PICTURE: tiefschwarzer Raum voller silberner, faseriger Scheiben, die sich überlagern; ihre Ränder schimmern irisierend, bei bedrohten Arten in Koralle, Orange, Gold
+   COLOUR and TYPE: Schwarz und Silber; Farbe nur im schillernden Rand = Gefährdung; Newsreader kursiv für die Stimme, Inter klein für die Zeit
+   LAYOUT: Vollbild-Canvas, Scrollen ist Zeit; Sätze mittig, Zeitleiste unten */
+:root{color-scheme:dark;--bg:#000;--ink:#ecebe7;--dim:rgba(236,235,231,.55)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,-apple-system,sans-serif;overflow-x:clip}
+canvas{position:fixed;inset:0;width:100vw;height:100vh;display:block}
+#track{height:1950vh}
+.line{position:fixed;left:50%;top:70%;transform:translate(-50%,-50%);width:min(22ch,86vw);text-align:center;font:italic 300 clamp(28px,3.6vw,50px)/1.15 "Newsreader","Iowan Old Style",Georgia,serif;text-wrap:balance;opacity:0;pointer-events:none;transition:opacity 1s;text-shadow:0 0 30px #000,0 0 14px #000,0 0 6px #000}
+.line small{display:block;margin-top:14px;font:13px/1.4 Inter,system-ui,sans-serif;font-style:normal;color:var(--dim)}
+#hint{position:fixed;left:50%;bottom:78px;transform:translateX(-50%);font-size:13px;color:var(--dim);pointer-events:none;transition:opacity .6s;text-shadow:0 0 10px #000}
+#mute{position:fixed;left:max(4vw,16px);bottom:112px;font:inherit;font-size:12px;color:var(--dim);background:rgba(0,0,0,.4);border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:6px 12px;min-height:32px;cursor:pointer;z-index:3}
+#tip{position:fixed;z-index:4;pointer-events:none;background:rgba(14,14,16,.9);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.4;opacity:0;transition:opacity .15s}
+#tip b{display:block;font-weight:500}
+#tip span{color:var(--dim)}
+#tl{position:fixed;left:max(4vw,16px);right:max(4vw,16px);bottom:20px;pointer-events:none;transition:opacity .8s;text-shadow:0 0 10px #000}
+#tlYear{display:flex;align-items:baseline;gap:14px;margin-bottom:10px}
+#tlYear b{font:italic 300 clamp(30px,3.4vw,44px)/1 "Newsreader",Georgia,serif;font-variant-numeric:tabular-nums}
+#tlYear span{font-size:12px;color:var(--dim)}
+#tlBar{position:relative;height:18px}
+#tlPast,#tlFut{position:absolute;top:4px;height:0;border-top:1px solid rgba(236,235,231,.45)}
+#tlFut{border-top:1px dashed rgba(236,235,231,.35)}
+#tlDot{position:absolute;top:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--ink);box-shadow:0 0 10px rgba(255,255,255,.6)}
+#tlTicks span{position:absolute;top:9px;transform:translateX(-50%);font-size:11px;color:var(--dim);white-space:nowrap}
+#tlTicks span::before{content:"";position:absolute;left:50%;top:-6px;height:4px;border-left:1px solid rgba(236,235,231,.35)}
+#end{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;opacity:0;pointer-events:none;transition:opacity 1.6s}
+#end h2{margin:0;font:italic 300 clamp(28px,3.6vw,50px)/1.15 "Newsreader",Georgia,serif;max-width:22ch;text-wrap:balance}
+#start{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#000;text-align:center;padding:24px}
+#start h1{margin:0;font:italic 300 clamp(52px,8vw,96px)/1 "Newsreader",Georgia,serif;letter-spacing:.005em}
+#start p{margin:0;color:var(--dim)}
+#start button{font:inherit;color:var(--ink);background:none;border:1px solid var(--ink);border-radius:999px;padding:12px 30px;min-height:44px;cursor:pointer}
+button:focus-visible{outline:2px solid #7fb6ff;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+<a id="home" href="index.html">← Kapitel</a>
+<style>#home{position:fixed;left:max(4vw,16px);top:16px;z-index:6;font:13px/1 Inter,system-ui,sans-serif;color:rgba(235,232,226,.7);text-decoration:none;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:9px 14px;background:rgba(0,0,0,.4)}#home:hover{color:#fff}#home:focus-visible{outline:2px solid #7fb6ff;outline-offset:3px}</style>
+<canvas id="c" aria-label="Feine schwingende Ringe um einen warmen Punkt, je ein Ring für jede Brutvogelart Hessens; beim Scrollen verstummen sie, bis nur der Punkt übrig bleibt"></canvas>
+<div id="track"></div>
+
+<div class="line" data-pa=".006" data-pb=".03">Ich bin eine Amsel.</div>
+<div class="line" data-pa=".033" data-pb=".055">Jeden Morgen singe ich als Erste.</div>
+<div class="line" data-pa=".06" data-pb=".082">Eine andere antwortet.</div>
+<div class="line" data-pa=".1" data-pb=".132">Ich lebe mitten im Paradies.</div>
+<div class="line" data-a=".03" data-b=".075">Wir waren viele.</div>
+<div class="line" data-a=".08" data-b=".13">Jede Art mit ihrer eigenen Stimme.<small>Klick auf eine Welle, um sie herauszuhören.</small></div>
+<div class="line" data-a=".16" data-b=".24">Manche kannte ich nur aus Erzählungen.</div>
+<div class="line" data-a=".32" data-b=".42">Erst fehlte einer, dann ein paar.</div>
+<div class="line" data-a=".615" data-b=".70">Die am hellsten leuchteten, verloschen zuerst.</div>
+<div class="line" data-a=".72" data-b=".80">Dann so viele, dass ich aufhörte zu zählen.</div>
+<div class="line" data-a=".855" data-b=".895">Dieses Jahr singe ich allein.</div>
+<div class="line" data-a=".905" data-b=".94">Ich rufe, und niemand antwortet.</div>
+
+<div id="tl" aria-hidden="true">
+  <div id="tlYear"><b id="tlB">1950</b><span id="tlS"></span></div>
+  <div id="tlBar"><i id="tlPast"></i><i id="tlFut"></i><s id="tlDot"></s><div id="tlTicks"></div></div>
+</div>
+<div id="hint">langsam scrollen · auf eine Welle klicken, um sie herauszuhören</div>
+<button id="mute" type="button" aria-pressed="false">Ton aus</button>
+<div id="tip" role="tooltip"></div>
+<div id="end"><h2>Wir haben eine Welt gebaut, die nur noch für uns funktioniert.</h2></div>
+
+<div id="start">
+  <h1>Nachklang</h1>
+  <p>Kopfhörer auf.</p>
+  <button id="go" type="button">Zuhören</button>
+</div>
+
+<script>
+{
+const RAW=`Haselhuhn|0|ex|x|0;Auerhuhn|0|ex|x|0;Birkhuhn|0|ex|x|0;Rothuhn|0|ex|x|0;Rebhuhn|2|mh|a|2500–5000;Wachtel|3|mh|a|400–2500;Graugans|*|mh|z|600–1000;Höckerschwan|*|s|=|350–500;Knäkente|1|es|a|2–10;Löffelente|1|es|=|3–10;Schnatterente|*|ss|z|30–50;Stockente|3|h|aa|über 6000;Spießente|1|es|=|0–2;Krickente|1|ss|=|5–15;Kolbenente|R|es|=|1–5;Tafelente|1|es|=|5–10;Reiherente|1|s|aa|50–100;Gänsesäger|R|es|=|0–2;Nachtschwalbe|1|ss|aa|25–30;Mauersegler|*|h|a|über 6000;Kuckuck|2|mh|aa|2000–3000;Hohltaube|*|h|z|über 6000;Ringeltaube|*|h|=|über 6000;Turteltaube|2|mh|aa|1000–2000;Türkentaube|2|mh|aa|5000–7000;Wasserralle|3|s|=|100–250;Wachtelkönig|2|ss|=|15–40;Kleinsumpfhuhn|1|es|=|0–1;Zwergsumpfhuhn|1|es|=|0–12;Tüpfelsumpfhuhn|1|es|aa|2–15;Teichhuhn|3|mh|a|2000–3000;Blässhuhn|*|mh|aa|1000–1500;Zwergtaucher|3|s|z|300–500;Rothalstaucher|R|es|z|4–7;Haubentaucher|*|s|z|400–600;Schwarzhalstaucher|1|es|aa|0–1;Triel|0|ex|x|0;Kiebitz|1|s|aa|250–300;Flussregenpfeifer|1|s|a|150–180;Brachvogel|1|es|aa|1;Uferschnepfe|0|ex|x|0;Kampfläufer|0|ex|x|0;Waldschnepfe|V|mh|=|3000–5000;Bekassine|1|ss|aa|15–25;Flussuferläufer|0|ex|x|0;Waldwasserläufer|0|ex|x|0;Lachmöwe|R|es|=|9–55;Steppenmöwe|R|es|z|0–2;Mittelmeermöwe|R|es|z|25–35;Heringsmöwe|R|es|z|5–15;Zwergseeschwalbe|0|ex|x|0;Flussseeschwalbe|0|ex|x|0;Trauerseeschwalbe|0|ex|x|0;Schwarzstorch|3|s|=|55–70;Weißstorch|*|mh|z|800–1000;Kormoran|*|s|=|400–450;Rohrdommel|0|ex|x|0;Zwergdommel|1|es|z|5–10;Nachtreiher|0|ex|x|0;Graureiher|*|mh|=|800–1200;Purpurreiher|0|ex|x|0;Fischadler|0|ex|x|0;Wespenbussard|3|mh|=|600–900;Schlangenadler|0|ex|x|0;Sperber|*|mh|=|2500–3500;Habicht|3|mh|a|600–800;Rohrweihe|3|s|z|60–80;Kornweihe|0|ex|x|0;Wiesenweihe|0|ex|x|0;Rotmilan|V|mh|z|1300–1800;Schwarzmilan|*|s|=|300–500;Mäusebussard|*|h|a|über 6000;Schleiereule|1|s|aa|200–400;Zwergohreule|R|es|z|1–2;Uhu|*|s|z|400–600;Waldkauz|*|mh|=|5000–8000;Sperlingskauz|*|s|z|300–600;Steinkauz|V|mh|z|900–1000;Raufußkauz|*|s|=|100–200;Waldohreule|2|mh|aa|500–1500;Sumpfohreule|0|ex|x|0;Wiedehopf|2|ss|z|20–40;Blauracke|0|ex|x|0;Eisvogel|*|mh|z|500–1500;Bienenfresser|R|es|z|10–40;Wendehals|3|s|z|300–500;Mittelspecht|*|h|z|über 6000;Kleinspecht|V|mh|=|3000–4000;Buntspecht|*|h|=|über 6000;Schwarzspecht|*|mh|z|4000–6000;Grünspecht|*|h|z|über 6000;Grauspecht|3|mh|a|3000–6000;Turmfalke|*|mh|a|4000–6000;Baumfalke|*|s|=|500–600;Wanderfalke|*|s|z|150–200;Würgfalke|0|ex|x|0;Neuntöter|*|h|=|über 6000;Schwarzstirnwürger|0|ex|x|0;Raubwürger|1|ss|aa|30–50;Rotkopfwürger|0|ex|x|0;Pirol|V|mh|=|800–1200;Eichelhäher|*|h|=|über 6000;Elster|*|h|a|über 6000;Tannenhäher|2|s|a|200–300;Dohle|*|mh|z|5000–7000;Saatkrähe|V|mh|z|2000–3000;Rabenkrähe|*|h|=|über 6000;Kolkrabe|*|mh|z|2500–4000;Tannenmeise|*|h|a|über 6000;Haubenmeise|*|h|a|über 6000;Sumpfmeise|*|h|=|über 6000;Weidenmeise|3|mh|a|5000–7000;Blaumeise|*|h|=|über 6000;Kohlmeise|*|h|z|über 6000;Beutelmeise|1|es|aa|1–2;Heidelerche|3|s|=|150–200;Feldlerche|3|h|aa|über 6000;Haubenlerche|1|ss|aa|20–30;Uferschwalbe|3|mh|=|1000–3000;Rauchschwalbe|V|h|=|über 6000;Mehlschwalbe|*|h|z|über 6000;Schwanzmeise|*|h|z|über 6000;Waldlaubsänger|3|h|aa|über 6000;Fitis|*|h|a|über 6000;Zilpzalp|*|h|=|über 6000;Drosselrohrsänger|2|ss|z|30–80;Schilfrohrsänger|1|es|=|2–10;Teichrohrsänger|2|mh|aa|2000–2500;Sumpfrohrsänger|*|h|aa|über 6000;Orpheusspötter|*|s|z|50–100;Gelbspötter|1|s|aa|400–600;Feldschwirl|2|mh|aa|1500–2500;Schlagschwirl|R|es|=|5–15;Rohrschwirl|R|es|z|10–40;Mönchsgrasmücke|*|h|z|über 6000;Gartengrasmücke|*|h|=|über 6000;Klappergrasmücke|*|h|=|über 6000;Dorngrasmücke|*|h|z|über 6000;Sommergoldhähnchen|*|h|=|über 6000;Wintergoldhähnchen|*|h|a|über 6000;Zaunkönig|*|h|=|über 6000;Kleiber|*|h|z|über 6000;Waldbaumläufer|*|h|z|über 6000;Gartenbaumläufer|*|h|z|über 6000;Star|V|h|a|über 6000;Ringdrossel|0|ex|x|0;Amsel|*|h|=|über 6000;Wacholderdrossel|*|h|a|über 6000;Singdrossel|*|h|z|über 6000;Misteldrossel|*|h|z|über 6000;Grauschnäpper|*|h|=|über 6000;Rotkehlchen|*|h|=|über 6000;Blaukehlchen|V|s|a|350–400;Nachtigall|*|h|z|über 6000;Trauerschnäpper|*|h|=|über 6000;Halsbandschnäpper|R|es|=|0–2;Hausrotschwanz|*|h|=|über 6000;Gartenrotschwanz|3|mh|=|5000–6000;Steinrötel|0|ex|x|0;Braunkehlchen|1|s|aa|250–350;Schwarzkehlchen|*|mh|z|1000–2000;Steinschmätzer|1|ss|aa|30–45;Wasseramsel|3|mh|a|1000–2000;Haussperling|*|h|=|über 6000;Feldsperling|V|h|a|über 6000;Steinsperling|0|ex|x|0;Heckenbraunelle|*|h|a|über 6000;Wiesenschafstelze|*|h|z|über 6000;Gebirgsstelze|3|mh|a|4000–8000;Bachstelze|*|h|=|über 6000;Brachpieper|0|ex|x|0;Wiesenpieper|1|s|aa|300–400;Baumpieper|2|mh|aa|3000–6000;Buchfink|*|h|=|über 6000;Kernbeißer|*|h|a|über 6000;Gimpel|*|h|=|über 6000;Karmingimpel|R|es|z|1–5;Grünfink|*|h|a|über 6000;Bluthänfling|3|h|aa|über 6000;Alpenbirkenzeisig|1|s|aa|300–500;Fichtenkreuzschnabel|*|mh|=|500–3000;Stieglitz|3|h|aa|über 6000;Girlitz|*|h|aa|über 6000;Erlenzeisig|*|mh|=|300–1500;Grauammer|2|s|a|150–250;Goldammer|V|h|a|über 6000;Zippammer|1|ss|a|25–35;Ortolan|0|ex|x|0;Zaunammer|*|s|z|50–150;Rohrammer|2|mh|aa|1200–2000`;
+const ORDER=['0','1','2','3','R','V','*'];
+const CAT={'0':{n:'Ausgestorben',hex:'#d9d4cc'},'1':{n:'Vom Aussterben bedroht',hex:'#ff5c6c'},'2':{n:'Stark gefährdet',hex:'#ff9248'},'3':{n:'Gefährdet',hex:'#ffd166'},'R':{n:'Extrem selten',hex:'#c5a3ff'},'V':{n:'Vorwarnliste',hex:'#7ee0c8'},'*':{n:'Ungefährdet',hex:'#8fb4ff'}};
+const TF={aa:.42,a:.74,'=':1,z:1.3,x:1};
+const RECENT=new Set(['Fischadler','Wiesenweihe','Flussuferläufer','Haselhuhn','Uferschnepfe','Brachpieper']);
+const FAM=[
+ {n:'Segler & Schwalben',m:'loop',sp:'Mauersegler,Rauchschwalbe,Mehlschwalbe,Uferschwalbe,Nachtschwalbe'},
+ {n:'Greifvögel & Falken',m:'circle',sp:'Fischadler,Wespenbussard,Schlangenadler,Sperber,Habicht,Rohrweihe,Kornweihe,Wiesenweihe,Rotmilan,Schwarzmilan,Mäusebussard,Turmfalke,Baumfalke,Wanderfalke,Würgfalke'},
+ {n:'Möwen & Seeschwalben',m:'loop',sp:'Lachmöwe,Steppenmöwe,Mittelmeermöwe,Heringsmöwe,Zwergseeschwalbe,Flussseeschwalbe,Trauerseeschwalbe'},
+ {n:'Tauben & Kuckuck',m:'sway',sp:'Hohltaube,Ringeltaube,Turteltaube,Türkentaube,Kuckuck'},
+ {n:'Rabenvögel',m:'sway',sp:'Eichelhäher,Elster,Tannenhäher,Dohle,Saatkrähe,Rabenkrähe,Kolkrabe'},
+ {n:'Lerchen, Pieper & Stelzen',m:'hop',sp:'Heidelerche,Feldlerche,Haubenlerche,Brachpieper,Wiesenpieper,Baumpieper,Wiesenschafstelze,Gebirgsstelze,Bachstelze'},
+ {n:'Finken & Ammern',m:'hop',sp:'Buchfink,Kernbeißer,Gimpel,Karmingimpel,Grünfink,Bluthänfling,Alpenbirkenzeisig,Fichtenkreuzschnabel,Stieglitz,Girlitz,Erlenzeisig,Grauammer,Goldammer,Zippammer,Ortolan,Zaunammer,Rohrammer'},
+ {n:'Sperlinge, Star & Pirol',m:'swirl',sp:'Haussperling,Feldsperling,Steinsperling,Star,Pirol'},
+ {n:'Würger, Eisvogel & Wiedehopf',m:'sway',sp:'Neuntöter,Schwarzstirnwürger,Raubwürger,Rotkopfwürger,Wiedehopf,Blauracke,Eisvogel,Bienenfresser'},
+ {n:'Eulen',m:'pulse',sp:'Schleiereule,Zwergohreule,Uhu,Waldkauz,Sperlingskauz,Steinkauz,Raufußkauz,Waldohreule,Sumpfohreule'},
+ {n:'Drosseln & Schnäpper',m:'hop',sp:'Ringdrossel,Amsel,Wacholderdrossel,Singdrossel,Misteldrossel,Grauschnäpper,Rotkehlchen,Blaukehlchen,Nachtigall,Trauerschnäpper,Halsbandschnäpper,Hausrotschwanz,Gartenrotschwanz,Steinrötel,Braunkehlchen,Schwarzkehlchen,Steinschmätzer'},
+ {n:'Meisen & kleine Waldvögel',m:'flit',sp:'Tannenmeise,Haubenmeise,Sumpfmeise,Weidenmeise,Blaumeise,Kohlmeise,Beutelmeise,Schwanzmeise,Kleiber,Waldbaumläufer,Gartenbaumläufer,Zaunkönig,Sommergoldhähnchen,Wintergoldhähnchen,Heckenbraunelle,Wasseramsel'},
+ {n:'Grasmücken & Rohrsänger',m:'flit',sp:'Waldlaubsänger,Fitis,Zilpzalp,Mönchsgrasmücke,Gartengrasmücke,Klappergrasmücke,Dorngrasmücke,Drosselrohrsänger,Schilfrohrsänger,Teichrohrsänger,Sumpfrohrsänger,Orpheusspötter,Gelbspötter,Feldschwirl,Schlagschwirl,Rohrschwirl'},
+ {n:'Spechte',m:'tap',sp:'Wendehals,Mittelspecht,Kleinspecht,Buntspecht,Schwarzspecht,Grünspecht,Grauspecht'},
+ {n:'Hühnervögel',m:'run',sp:'Haselhuhn,Auerhuhn,Birkhuhn,Rothuhn,Rebhuhn,Wachtel'},
+ {n:'Watvögel',m:'run',sp:'Triel,Kiebitz,Flussregenpfeifer,Brachvogel,Uferschnepfe,Kampfläufer,Waldschnepfe,Bekassine,Flussuferläufer,Waldwasserläufer'},
+ {n:'Reiher, Störche & Kormoran',m:'still',sp:'Schwarzstorch,Weißstorch,Kormoran,Rohrdommel,Zwergdommel,Nachtreiher,Graureiher,Purpurreiher'},
+ {n:'Taucher & Rallen',m:'bob',sp:'Zwergtaucher,Rothalstaucher,Haubentaucher,Schwarzhalstaucher,Wasserralle,Wachtelkönig,Kleinsumpfhuhn,Zwergsumpfhuhn,Tüpfelsumpfhuhn,Teichhuhn,Blässhuhn'},
+ {n:'Enten, Gänse & Schwäne',m:'bob',sp:'Graugans,Höckerschwan,Knäkente,Löffelente,Schnatterente,Stockente,Spießente,Krickente,Kolbenente,Tafelente,Reiherente,Gänsesäger'}];
+
+const famOf={};FAM.forEach((f,i)=>f.sp.split(',').forEach(n=>famOf[n]=i));
+const TAU=Math.PI*2;
+let seed=11;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const ss=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t,cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const h2r=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));const rgba=(c,a)=>`rgba(${c[0]},${c[1]},${c[2]},${a})`;
+ORDER.forEach(c=>CAT[c].rgb=h2r(CAT[c].hex));
+
+const SP=RAW.split(';').map(r=>{const[n,c,k,t,b]=r.split('|');return{n,c,k,t,b,f:famOf[n]}});
+const AMSEL=SP.find(s=>s.n==='Amsel');
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// Zeit: Scrollposition ↔ Jahr; ab 2023 Szenario (alle 20 Jahre eine Gefährdungsstufe tiefer)
+const TK=[[0,1950],[.30,1997],[.555,2021],[.62,2023],[.84,2123],[1,2123]];
+const yearAt=p=>{for(let i=1;i<TK.length;i++)if(p<=TK[i][0]){const[a,ya]=TK[i-1],[b,yb]=TK[i];return ya+(yb-ya)*(b>a?(p-a)/(b-a):1)}return 2123};
+const pAt=y=>{for(let i=1;i<TK.length;i++)if(y<=TK[i][1]){const[a,ya]=TK[i-1],[b,yb]=TK[i];return a+(b-a)*(yb>ya?(y-ya)/(yb-ya):0)}return .84};
+const oldEx=SP.filter(s=>s.c==='0'&&!RECENT.has(s.n)),newEx=SP.filter(s=>RECENT.has(s.n));
+shuffle(oldEx).forEach((s,i)=>s.tx=.135+.15*i/(oldEx.length-1));
+shuffle(newEx).forEach((s,i)=>s.tx=.47+.07*i/(newEx.length-1));
+const STEPS={'1':1,'2':2,'R':2,'3':3,'V':4,'*':5};
+ORDER.slice(1).forEach(c=>{const g=shuffle(SP.filter(s=>s.c===c&&s!==AMSEL));g.forEach((s,i)=>{s.tf=pAt(2023+20*(STEPS[c]-1)+1+19*(g.length>1?i/(g.length-1):.5))})});
+AMSEL.tf=.95;
+// Einstieg: erst die Amsel allein, dann kommen die anderen nach und nach dazu
+const INTRO=.14;shuffle(SP.filter(s=>s!==AMSEL)).forEach((s,i,a)=>s.ta=.086+.008*i/(a.length-1));AMSEL.ta=-1;
+// Größe = Häufigkeit; Leuchtkraft des Randes = Gefährdung
+const DIA={h:1,mh:.74,s:.55,ss:.44,es:.35,ex:.6};
+const RIM={'0':.4,'1':1,'2':.92,'3':.8,'R':.8,'V':.45,'*':.3};
+SP.forEach(s=>{s.ph=rnd()*TAU;s.w=.75+rnd()*.5;s.m=FAM[s.f].m;s.rot=rnd()*TAU;s.rs=(rnd()-.5)*.05;s.f0=1400+rnd()*5200;s.burst=1+Math.floor(rnd()*4);s.prev=1;s.dia=DIA[s.k]*(.9+rnd()*.2);s.seedv=rnd()});
+if(AMSEL){AMSEL.f0=2100;AMSEL.burst=3}
+
+// Wellen: jede Art ist ein schwingender Ring um die Amsel. Ausschlag = Häufigkeit, Farbe = Gefährdung.
+// Singt eine Art, läuft an ihrer Stelle im Ring eine Welle; je weniger Arten übrig sind, desto brüchiger werden die Ringe.
+SP.forEach(s=>{s.prev=0;s.flash=0;s.th=rnd()*TAU;s.kw=2+Math.floor(rnd()*7);s.k2=5+Math.floor(rnd()*9);s.om=(.12+rnd()*.35)*(rnd()<.5?-1:1);s.ph2=rnd()*TAU;s.sing=0;s.singT=-1;s.singL=0;s.gaps=Float32Array.from({length:180},()=>rnd())});
+// eine zweite Amsel: antwortet als Erste und ist am Ende nicht mehr da
+const AMSEL2={n:'Amsel',c:'*',k:'h',t:'=',dia:AMSEL.dia,file:'amsel2',ta:.056,prev:0,flash:0,th:rnd()*TAU,kw:3,k2:7,om:.22,ph:rnd()*TAU,ph2:rnd()*TAU,sing:0,singT:-1,singL:0,gaps:Float32Array.from({length:180},()=>rnd()),f0:2100,burst:3};
+AMSEL.file='amsel';
+const OTHERS=shuffle(SP.filter(s=>s!==AMSEL)),RINGS=[AMSEL,AMSEL2,...OTHERS];
+const cv=document.getElementById('c'),ctx=cv.getContext('2d');let W=0,H=0,DPR=1,BASE=200,CX=0,CY=0,started=false;
+function layout(){BASE=Math.min(W,H)*.12;CX=W/2;CY=H*.47;const R0=Math.min(W,H)*.075,R1=Math.hypot(W,H)*.49;
+ OTHERS.forEach((s,i)=>{s.R=R0+(R1-R0)*Math.pow((i+.5)/OTHERS.length,.9);s.amp=(1.2+s.dia*4.5)*Math.min(W,H)/760;s.x=CX+Math.cos(s.th)*s.R;s.y=CY+Math.sin(s.th)*s.R});
+ AMSEL.R=R0*.5;AMSEL2.R=R0*.78;[AMSEL,AMSEL2].forEach(s=>{s.amp=(1+s.dia*2)*Math.min(W,H)/760;s.x=CX+Math.cos(s.th)*s.R;s.y=CY+Math.sin(s.th)*s.R})}
+function size(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);layout()}
+size();addEventListener('resize',size);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const angD=(a,b)=>{let d=(a-b)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;return d};
+// Wellen von innen nach außen: singt ein Vogel, läuft von seinem Ring ein Kreis nach außen und lässt die Ringe,
+// die er erreicht, kurz aufleuchten. Der Ruf der Amsel beginnt in der Mitte und ist die stärkste Welle.
+const RIP=[];let RIPA=[];
+function ripple(s,t0,amp){RIP.push({r0:s===AMSEL?0:s.R,t0,amp,amsel:s===AMSEL});if(RIP.length>24)RIP.shift()}
+function prepRipples(at){RIPA=RIP.filter(r=>at-r.t0>=0&&at-r.t0<6).map(r=>{const age=at-r.t0;return{front:r.r0+age*240,a:r.amp*Math.max(0,1-age/6),amsel:r.amsel}})}
+function flashAt(R){let f=0;for(const r of RIPA){const q=R-r.front;if(q>-80&&q<80)f+=r.a*Math.exp(-q*q/700)}return Math.min(1,f)}
+function ringR(s,a,T){const w=Math.sin(s.kw*a+T*s.om+s.ph)+.45*Math.sin(s.k2*a-T*s.om*.8+s.ph2);
+ // eine durchlaufende Welle hebt den Ring an und lässt ihn kurz stärker schwingen; ein singender Ring schwingt selbst etwas mehr
+ return s.R+s.amp*Math.min(1,s.v)*w*(1+.4*s.sing+.5*s.flash)+s.flash*2.5}
+
+function share(s,p){
+ if(s.c==='0')return{v:1-ss(s.tx-.008,s.tx+.012,p),ghost:1};
+ if(s===AMSEL)return{v:1-ss(.935,.95,p),ghost:0};
+ if(s===AMSEL2)return{v:1-ss(.835,.85,p),ghost:0};
+ return{v:lerp(1,TF[s.t],ss(.31,.55,p))*(1-ss(s.tf-.004,s.tf+.012,p)),ghost:0}}
+// Staub, der nachklingt: ein verstummter Ring zerfällt
+const dust=[];
+function burst(s){const col=s.c==='0'||s.c==='*'?[236,238,245]:CAT[s.c].rgb;
+ for(let i=0;i<70&&dust.length<4000;i++){const a=rnd()*TAU,sp=6+rnd()*26;
+  dust.push({x:CX+Math.cos(a)*s.R,y:CY+Math.sin(a)*s.R,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0,max:2.5+rnd()*2.5,sz:.5+rnd()*1.3,c:rnd()<.5?col:[236,238,245]})}}
+
+// Klang
+let A=null,master=null,hum=null,echo=null,muted=false;
+function initAudio(){
+ A=new (window.AudioContext||window.webkitAudioContext)();
+ master=A.createGain();master.gain.value=.9;master.connect(A.destination);
+ const buf=A.createBuffer(1,A.sampleRate*2,A.sampleRate),d=buf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const src=A.createBufferSource();src.buffer=buf;src.loop=true;const lp=A.createBiquadFilter();lp.type='bandpass';lp.frequency.value=700;lp.Q.value=.4;
+ hum=A.createGain();hum.gain.value=0;src.connect(lp).connect(hum).connect(master);src.start();
+ const dl=A.createDelay(1.5);dl.delayTime.value=.42;const fb=A.createGain();fb.gain.value=.32;const ef=A.createBiquadFilter();ef.type='lowpass';ef.frequency.value=2600;
+ echo=A.createGain();echo.connect(dl);dl.connect(ef).connect(fb).connect(dl);ef.connect(master);
+ chorus=A.createGain();chorus.connect(master);loadVoices()}
+// echte Aufnahmen (xeno-canto, CC BY-NC-SA, siehe Quellen)
+const FILE={Amsel:'amsel',Kiebitz:'kiebitz',Bekassine:'bekassine',Schleiereule:'schleiereule',Braunkehlchen:'braunkehlchen',Wiesenpieper:'wiesenpieper',Nachtschwalbe:'nachtschwalbe','Gelbspötter':'gelbspoetter',Haubenlerche:'haubenlerche','Raubwürger':'raubwuerger',Kuckuck:'kuckuck',Turteltaube:'turteltaube','Türkentaube':'tuerkentaube',Wiedehopf:'wiedehopf',Rebhuhn:'rebhuhn',Waldohreule:'waldohreule',Baumpieper:'baumpieper',Grauammer:'grauammer','Wachtelkönig':'wachtelkoenig',Bienenfresser:'bienenfresser',Zwergohreule:'zwergohreule',Feldlerche:'feldlerche',Stieglitz:'stieglitz',Gartenrotschwanz:'gartenrotschwanz',Wachtel:'wachtel','Bluthänfling':'bluthaenfling','Waldlaubsänger':'waldlaubsaenger',Wendehals:'wendehals',Heidelerche:'heidelerche',Grauspecht:'grauspecht',Star:'star',Goldammer:'goldammer',Pirol:'pirol',Rauchschwalbe:'rauchschwalbe',Feldsperling:'feldsperling',Steinkauz:'steinkauz',Haussperling:'haussperling',Mauersegler:'mauersegler',Mehlschwalbe:'mehlschwalbe','Mönchsgrasmücke':'moenchsgrasmuecke',Nachtigall:'nachtigall',Zilpzalp:'zilpzalp',Blaumeise:'blaumeise','Grünspecht':'gruenspecht',Buntspecht:'buntspecht',Rotkehlchen:'rotkehlchen',Kohlmeise:'kohlmeise',Buchfink:'buchfink','Zaunkönig':'zaunkoenig',Singdrossel:'singdrossel','Haselhuhn':'haselhuhn','Auerhuhn':'auerhuhn','Birkhuhn':'birkhuhn','Rothuhn':'rothuhn','Graugans':'graugans','Höckerschwan':'hoeckerschwan','Knäkente':'knaekente','Löffelente':'loeffelente','Schnatterente':'schnatterente','Stockente':'stockente','Spießente':'spiessente','Krickente':'krickente','Kolbenente':'kolbenente','Tafelente':'tafelente','Reiherente':'reiherente','Gänsesäger':'gaensesaeger','Hohltaube':'hohltaube','Ringeltaube':'ringeltaube','Wasserralle':'wasserralle','Kleinsumpfhuhn':'kleinsumpfhuhn','Zwergsumpfhuhn':'zwergsumpfhuhn','Tüpfelsumpfhuhn':'tuepfelsumpfhuhn','Teichhuhn':'teichhuhn','Blässhuhn':'blaesshuhn','Zwergtaucher':'zwergtaucher','Rothalstaucher':'rothalstaucher','Haubentaucher':'haubentaucher','Schwarzhalstaucher':'schwarzhalstaucher','Triel':'triel','Flussregenpfeifer':'flussregenpfeifer','Brachvogel':'brachvogel','Uferschnepfe':'uferschnepfe','Kampfläufer':'kampflaeufer','Waldschnepfe':'waldschnepfe','Flussuferläufer':'flussuferlaeufer','Waldwasserläufer':'waldwasserlaeufer','Lachmöwe':'lachmoewe','Steppenmöwe':'steppenmoewe','Mittelmeermöwe':'mittelmeermoewe','Heringsmöwe':'heringsmoewe','Zwergseeschwalbe':'zwergseeschwalbe','Flussseeschwalbe':'flussseeschwalbe','Trauerseeschwalbe':'trauerseeschwalbe','Schwarzstorch':'schwarzstorch','Weißstorch':'weissstorch','Kormoran':'kormoran','Rohrdommel':'rohrdommel','Zwergdommel':'zwergdommel','Nachtreiher':'nachtreiher','Graureiher':'graureiher','Purpurreiher':'purpurreiher','Fischadler':'fischadler','Wespenbussard':'wespenbussard','Schlangenadler':'schlangenadler','Sperber':'sperber','Habicht':'habicht','Rohrweihe':'rohrweihe','Kornweihe':'kornweihe','Wiesenweihe':'wiesenweihe','Rotmilan':'rotmilan','Schwarzmilan':'schwarzmilan','Mäusebussard':'maeusebussard','Uhu':'uhu','Waldkauz':'waldkauz','Sperlingskauz':'sperlingskauz','Raufußkauz':'raufusskauz','Sumpfohreule':'sumpfohreule','Blauracke':'blauracke','Eisvogel':'eisvogel','Mittelspecht':'mittelspecht','Kleinspecht':'kleinspecht','Schwarzspecht':'schwarzspecht','Turmfalke':'turmfalke','Baumfalke':'baumfalke','Wanderfalke':'wanderfalke','Würgfalke':'wuergfalke','Neuntöter':'neuntoeter','Schwarzstirnwürger':'schwarzstirnwuerger','Rotkopfwürger':'rotkopfwuerger','Eichelhäher':'eichelhaeher','Elster':'elster','Tannenhäher':'tannenhaeher','Dohle':'dohle','Saatkrähe':'saatkraehe','Rabenkrähe':'rabenkraehe','Kolkrabe':'kolkrabe','Tannenmeise':'tannenmeise','Haubenmeise':'haubenmeise','Sumpfmeise':'sumpfmeise','Weidenmeise':'weidenmeise','Beutelmeise':'beutelmeise','Uferschwalbe':'uferschwalbe','Schwanzmeise':'schwanzmeise','Fitis':'fitis','Drosselrohrsänger':'drosselrohrsaenger','Schilfrohrsänger':'schilfrohrsaenger','Teichrohrsänger':'teichrohrsaenger','Sumpfrohrsänger':'sumpfrohrsaenger','Orpheusspötter':'orpheusspoetter','Feldschwirl':'feldschwirl','Schlagschwirl':'schlagschwirl','Rohrschwirl':'rohrschwirl','Gartengrasmücke':'gartengrasmuecke','Klappergrasmücke':'klappergrasmuecke','Dorngrasmücke':'dorngrasmuecke','Sommergoldhähnchen':'sommergoldhaehnchen','Wintergoldhähnchen':'wintergoldhaehnchen','Kleiber':'kleiber','Waldbaumläufer':'waldbaumlaeufer','Gartenbaumläufer':'gartenbaumlaeufer','Ringdrossel':'ringdrossel','Wacholderdrossel':'wacholderdrossel','Misteldrossel':'misteldrossel','Grauschnäpper':'grauschnaepper','Blaukehlchen':'blaukehlchen','Trauerschnäpper':'trauerschnaepper','Halsbandschnäpper':'halsbandschnaepper','Hausrotschwanz':'hausrotschwanz','Steinrötel':'steinroetel','Schwarzkehlchen':'schwarzkehlchen','Steinschmätzer':'steinschmaetzer','Wasseramsel':'wasseramsel','Steinsperling':'steinsperling','Heckenbraunelle':'heckenbraunelle','Wiesenschafstelze':'wiesenschafstelze','Gebirgsstelze':'gebirgsstelze','Bachstelze':'bachstelze','Brachpieper':'brachpieper','Kernbeißer':'kernbeisser','Gimpel':'gimpel','Karmingimpel':'karmingimpel','Grünfink':'gruenfink','Alpenbirkenzeisig':'alpenbirkenzeisig','Fichtenkreuzschnabel':'fichtenkreuzschnabel','Girlitz':'girlitz','Erlenzeisig':'erlenzeisig','Zippammer':'zippammer','Ortolan':'ortolan','Zaunammer':'zaunammer','Rohrammer':'rohrammer'};
+const BUF={};let chorus=null,active=0,lastHoverS=null;
+const panOf=s=>s===AMSEL?0:cl(Math.cos(s.th)*(s===AMSEL2?.6:.85),-.85,.85);
+// Stimmen werden erst geladen, wenn sie gebraucht werden; höchstens 48 bleiben gleichzeitig im Speicher
+const PEND={},LRU=[];
+function ensure(f){if(BUF[f])return Promise.resolve(BUF[f]);if(PEND[f])return PEND[f];
+ return PEND[f]=fetch('audio/'+f+'.mp3').then(r=>r.arrayBuffer()).then(a=>A.decodeAudioData(a)).then(b=>{BUF[f]=b;delete PEND[f];LRU.push(f);
+  while(LRU.length>48){const o=LRU.shift();if(o!=='amsel'&&o!=='amsel2'&&!(hv&&hv.s&&FILE[hv.s.n]===o))delete BUF[o];else LRU.push(o)}return b}).catch(()=>{delete PEND[f];return null})}
+function loadVoices(){ensure('amsel');ensure('amsel2')}
+// spielt einen Ausschnitt einer Aufnahme; ohne Aufnahme ein synthetischer Ruf
+function voice(s,{vol=.2,pan=0,wet=false,len=3,delay=0,key=null,bus=null}={}){
+ const f=key||(s&&(s.file||FILE[s.n])),b=f&&BUF[f];if(!b){if(f){const t0=A.currentTime;ensure(f).then(x=>{if(x&&(!s||s.v>.2))voice(s,{vol,pan,wet,len,delay:Math.max(0,delay-(A.currentTime-t0)),key,bus})})}else if(s)chirp(s,vol*.25,wet,pan);return f?Math.min(len,3):0}
+ if(s&&s.v<=.2)return 0;
+ const t=A.currentTime+delay,L=Math.min(len,b.duration),off=Math.random()*Math.max(0,b.duration-L);
+ const src=A.createBufferSource(),g=A.createGain();src.buffer=b;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.08);g.gain.setValueAtTime(vol,t+L-.35);g.gain.linearRampToValueAtTime(0,t+L);
+ let out=g;if(A.createStereoPanner){const pn=A.createStereoPanner();pn.pan.value=pan;g.connect(pn);out=pn}
+ src.connect(g);out.connect(bus||chorus||master);if(wet)out.connect(echo);
+ if(s){s.singT=t;s.singL=L;if(s.R!==undefined)ripple(s,t,s===AMSEL?1:.25+vol*.6)}active++;src.onended=()=>active--;src.start(t,off,L);return L}
+// Dialog: die Amsel singt, dann antworten die anderen; erst eine zweite Amsel, dann immer mehr; mit jedem Verlust weniger
+function dialog(){
+ const wet=P>.97||p>.84;const L=voice(AMSEL,{vol:.55,pan:0,wet,len:3.6});let d=L+.3;
+ const others=SP.filter(s=>s!==AMSEL&&s.v>.2);
+ if(P<.055)return; // ganz am Anfang: niemand antwortet
+ if(AMSEL2.v>.2){voice(AMSEL2,{vol:.34,pan:panOf(AMSEL2),len:2.6,delay:d});d+=1.2}
+ return; // ab hier singen alle anderen ohnehin dauerhaft (Chor)
+ const grow=ss(.086,.1,P);const n=Math.round(Math.min(9,others.length)*Math.max(.15,grow));
+ const pick=others.sort(()=>Math.random()-.5).sort((a,b)=>(BUF[FILE[b.n]]?1:0)-(BUF[FILE[a.n]]?1:0)).slice(0,n);
+ pick.forEach((s,i)=>{voice(s,{vol:.16+Math.random()*.1,pan:panOf(s),len:1.6+Math.random()*1.8,delay:d+i*(.25+Math.random()*.5)})})}
+// Hover: die Art, über der die Maus steht, singt ununterbrochen und wird lauter; alles andere tritt zurück
+let hv=null,sel=null;
+function hoverOn(s){hoverOff();const fk=s.file||FILE[s.n],b=BUF[fk];
+ if(!b){hv={s,chirpT:0,loading:true};ensure(fk).then(x=>{if(x&&hv&&hv.s===s&&!hv.src)hoverOn(s)});return}
+ const t=A.currentTime,src=A.createBufferSource(),g=A.createGain();src.buffer=b;src.loop=true;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.15);g.gain.linearRampToValueAtTime(.9,t+2.5);
+ let out=g;if(A.createStereoPanner){const pn=A.createStereoPanner();pn.pan.value=panOf(s);g.connect(pn);out=pn}
+ src.connect(g);out.connect(master);out.connect(echo);src.start(t,Math.random()*Math.max(0,b.duration-1));hv={s,src,g,rT:0}}
+function hoverOff(){if(!hv)return;if(hv.src){const t=A.currentTime;hv.g.gain.cancelScheduledValues(t);hv.g.gain.setValueAtTime(hv.g.gain.value,t);hv.g.gain.linearRampToValueAtTime(0,t+.6);hv.src.stop(t+.7)}hv=null}
+// Chor: jede Linie, die zu sehen ist, singt mit ihrer eigenen Aufnahme. Sind es höchstens 28, singen alle
+// gleichzeitig und ohne Pause; sind es mehr, singen immer 28 zugleich und wechseln sich ab, bis jede dran war.
+// Verschwindet eine Linie, verstummt sie sofort.
+const POOL=new Map(),MAXV=28;let poolT=0;
+function poolStop(s,fade=.5){const v=POOL.get(s);if(!v)return;const t=A.currentTime;v.g.gain.cancelScheduledValues(t);v.g.gain.setValueAtTime(v.g.gain.value,t);v.g.gain.linearRampToValueAtTime(0,t+fade);try{v.src.stop(t+fade+.05)}catch(e){}POOL.delete(s)}
+function poolStart(s,vol,dur){const f=s.file||FILE[s.n],b=BUF[f];if(!b){ensure(f);return false}
+ const t=A.currentTime,src=A.createBufferSource(),g=A.createGain();src.buffer=b;src.loop=true;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.8);
+ let out=g;if(A.createStereoPanner){const pn=A.createStereoPanner();pn.pan.value=panOf(s);g.connect(pn);out=pn}
+ src.connect(g);out.connect(chorus);src.start(t,Math.random()*b.duration);
+ POOL.set(s,{src,g,end:dur?t+dur:Infinity});s.lastHeard=t;if(Math.random()<.5)ripple(s,t,.22);return true}
+function poolTick(on){const at=A.currentTime;if(at-poolT<.2)return;poolT=at;
+ const vis=on?OTHERS.filter(s=>s.v>.2&&s!==sel):[],all=vis.length<=MAXV,N=Math.min(MAXV,vis.length),vol=.5/Math.sqrt(Math.max(1,N));
+ for(const [s,v] of [...POOL])if(s.v<=.2||!on||s===sel||at>v.end)poolStop(s,s.v<=.2?.25:.9);
+ const cand=vis.filter(s=>!POOL.has(s)).sort((a,b)=>(a.lastHeard||0)-(b.lastHeard||0));let started=0;
+ for(const s of cand){if(POOL.size>=N||started>=4)break;if(poolStart(s,vol*(.8+Math.random()*.4),all?0:6+Math.random()*5))started++}}
+function chirp(s,vol,wet,pan=0){const t0=A.currentTime;
+ for(let b=0;b<s.burst;b++){const t=t0+b*(.06+Math.random()*.05),dur=.04+Math.random()*.08;
+  const o=A.createOscillator(),g=A.createGain(),pn=A.createStereoPanner?A.createStereoPanner():null,f=s.f0*(.85+Math.random()*.3);
+  o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*(.7+Math.random()*.6),t+dur);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  let out=g;if(pn){pn.pan.value=pan;g.connect(pn);out=pn}o.connect(g);out.connect(master);if(wet)out.connect(echo);o.start(t);o.stop(t+dur+.02)}}
+
+let p=0,P=0,pPrev=0;function prog(){const m=document.documentElement.scrollHeight-innerHeight;P=m>0?cl(scrollY/m):0;p=cl((P-INTRO)/(1-INTRO))}
+addEventListener('scroll',prog,{passive:true});
+const fades=[...document.querySelectorAll('.line')].map(el=>el.dataset.pa?{el,a:+el.dataset.pa,b:+el.dataset.pb,raw:true}:{el,a:+el.dataset.a,b:+el.dataset.b});const fOn=f=>{const x=f.raw?P:(P<INTRO?-1:p);return x>=f.a&&x<=f.b};
+const hint=document.getElementById('hint'),end=document.getElementById('end'),tip=document.getElementById('tip');
+let mx=-1e4,my=-1e4;addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY});addEventListener('pointerdown',e=>{mx=e.clientX;my=e.clientY});addEventListener('pointerleave',()=>{mx=my=-1e4});
+// Zeitleiste
+const tlB=document.getElementById('tlB'),tlS=document.getElementById('tlS'),tlDot=document.getElementById('tlDot'),tl=document.getElementById('tl');
+const tlx=y=>((y-1950)/(2123-1950)*100)+'%';
+document.getElementById('tlTicks').innerHTML=[1950,1975,2000,[2023,'heute'],2050,2075,2100,2123].map(t=>{const y=Array.isArray(t)?t[0]:t,l=Array.isArray(t)?t[1]:t;return`<span style="left:${tlx(y)}">${l}</span>`}).join('');
+document.getElementById('tlPast').style.cssText=`left:0;width:${tlx(2023)}`;document.getElementById('tlFut').style.cssText=`left:${tlx(2023)};right:0`;
+
+const NONEX=SP.filter(s=>s.c!=='0').length;
+let last=performance.now(),TM=0,hover=null,nextWave=2,wave=null;const drawn=[];
+const SEG=150;
+function frame(now){
+ const dt=Math.min(.033,(now-last)/1000);last=now;TM+=dt*(RM?.2:1);const T=TM;
+ ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;ctx.fillStyle='#000';ctx.fillRect(0,0,W,H);
+ const black=ss(.955,.975,p),fwd=P>=pPrev;
+ let alive=0,lost=0;{const st=share(AMSEL2,p);AMSEL2.ap=ss(AMSEL2.ta-.004,AMSEL2.ta+.004,P);AMSEL2.v=st.v*AMSEL2.ap;AMSEL2.ghost=0}
+ for(const s of SP){const st=share(s,p);s.ap=ss(s.ta-.006,s.ta+.006,P);s.v=st.v*s.ap;s.ghost=st.ghost;if(s.c!=='0'&&st.v>.2)alive++}
+ const health=alive/NONEX;
+ // Die Amsel ruft: ein Kreis läuft von ihr nach außen und lässt jeden Ring kurz aufleuchten, der noch da ist
+ if(started&&T>nextWave&&AMSEL.v>.2){nextWave=T+7.5;wave={t:T};if(A&&!muted&&black<.5)dialog()}
+ const at=A?A.currentTime:0;prepRipples(at);
+ // Hover: solange die Maus auf einem Ring liegt, schlägt sein Gesang immer wieder Wellen
+ if(hv&&hv.src&&at-hv.rT>2){hv.rT=at;ripple(hv.s,at,.45)}
+ drawn.length=0;ctx.globalCompositeOperation='lighter';ctx.lineJoin='round';
+ for(const s of RINGS){
+  s.flash=flashAt(s.R);
+  if(fwd&&s.prev>.2&&s.v<=.2)burst(s);s.prev=s.v;if(s!==AMSEL&&s!==AMSEL2)lost+=1-Math.min(1,s.v);
+  const singing=A&&at>=s.singT&&at<=s.singT+s.singL?1:0;s.sing+=((s===hover?1:singing)-s.sing)*Math.min(1,dt*4);
+  if(s.v<=.02)continue;
+  const bird=s===AMSEL||s===AMSEL2,em=bird?.8:RIM[s.c],col=bird?[255,226,180]:s.ghost?[200,198,192]:em>.6?CAT[s.c].rgb:[222,228,240],hv=s===sel||s===hover,isSel=s===sel;
+  let al=(s.ghost?.07:bird?.55:.1+.28*em)*Math.min(1,s.v*2)*(1-black)*(1+.5*s.sing+2.2*s.flash);if(hv)al=Math.min(1,al*(isSel?3:1.6)+(isSel?.4:.12));
+  ctx.strokeStyle=rgba(col,Math.min(1,al));ctx.lineWidth=(isSel?2.2:hv?1.3:bird?1.4:.8+.5*em)+s.sing*.3+s.flash*.5;
+  const keep=bird?1:.2+.8*health;ctx.beginPath();let pen=false;
+  for(let j=0;j<=SEG;j++){const a=j/SEG*TAU;if(s.gaps[j%SEG]>keep&&!s.ghost){pen=false;continue}
+   const r=ringR(s,a,T),x=CX+Math.cos(a)*r,y=CY+Math.sin(a)*r;pen?ctx.lineTo(x,y):ctx.moveTo(x,y);pen=true}
+  ctx.stroke();if(!s.ghost&&s.v>.2&&s!==AMSEL)drawn.push({s})}
+ // der Ruf der Amsel als feiner Kreis, der nach außen läuft
+ for(const r of RIPA)if(r.amsel&&r.a>0){ctx.strokeStyle=`rgba(255,232,200,${.2*r.a*(1-black)})`;ctx.lineWidth=1;ctx.beginPath();ctx.arc(CX,CY,Math.max(1,r.front),0,TAU);ctx.stroke()}
+ // Staub
+ for(let i=dust.length-1;i>=0;i--){const q=dust[i];q.life+=dt;if(q.life>q.max){dust.splice(i,1);continue}
+  q.vx*=.985;q.vy*=.985;q.x+=q.vx*dt;q.y+=q.vy*dt;const f=1-q.life/q.max;ctx.globalAlpha=f*f*.85*(1-black);ctx.fillStyle=rgba(q.c,1);ctx.fillRect(q.x,q.y,q.sz,q.sz)}
+ ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;pPrev=P;
+ // Hover: der Ring, über dem die Maus steht
+ document.body.style.cursor=hover?'pointer':'';hover=null;{const d=Math.hypot(mx-CX,my-CY),a=Math.atan2(my-CY,mx-CX);
+  let best=9;for(const h of [{s:AMSEL},...drawn]){if(h.s.v<=.2)continue;const e=Math.abs(ringR(h.s,a,T)-d);if(e<best){best=e;hover=h.s}}}
+ const lineOn=fades.some(fOn);
+ if(hover&&!lineOn&&black<.5){tip.innerHTML=hover===sel&&sel?`<b>${sel===AMSEL?'Ich – eine Amsel':sel===AMSEL2?'Eine andere Amsel':sel.n}</b><span>ausgewählt · nochmal klicken zum Abwählen</span>`:hover===AMSEL?'<b>Ich</b><span>eine Amsel</span>':hover===AMSEL2?'<b>Eine andere Amsel</b><span>ungefährdet</span>':`<b>${hover.n}</b><span>${CAT[hover.c].n}</span>`;tip.style.opacity=1;tip.style.left=Math.min(W-220,mx+14)+'px';tip.style.top=Math.max(8,my-12-tip.offsetHeight)+'px'}else tip.style.opacity=0;
+ for(const f of fades)f.el.style.opacity=fOn(f)?1:0;
+ {const y=yearAt(p);tlB.textContent=Math.round(y);tlDot.style.left=tlx(y);tlS.textContent=y>2023.5?'Szenario: wenn wir so weitermachen – jede Art rutscht alle 20 Jahre eine Gefährdungsstufe tiefer':y>2020.5?'heute':'';tl.style.opacity=1-ss(.93,.955,p)}
+ hint.style.opacity=P<.004?1:0;end.style.opacity=p>.965?1:0;
+ if(A){const silent=muted||black>.5;master.gain.setTargetAtTime(silent?0:.9,A.currentTime,.25);
+  hum.gain.setTargetAtTime(0,A.currentTime,.4); // kein Hintergrundrauschen: nur die Stimmen
+  if(sel&&sel.v<=.2)sel=null; // eine verschwundene Linie kann nicht mehr ausgewählt sein
+  chorus.gain.setTargetAtTime(sel?.15:1,A.currentTime,.3);
+  if(silent||!sel){if(hv)hoverOff()}else if(!hv||hv.s!==sel)hoverOn(sel);
+  poolTick(!silent&&P>=.086)}
+ requestAnimationFrame(frame)}
+
+document.getElementById('go').addEventListener('click',()=>{try{initAudio()}catch(e){}started=true;nextWave=TM+1.5;document.getElementById('start').style.display='none'});
+// Klick wählt eine Linie aus (sie wird lauter, alle anderen leiser); Klick daneben oder nochmal hebt die Auswahl auf
+cv.style.cursor='default';
+addEventListener('click',e=>{if(e.target.closest('button'))return;if(!started)return;mx=e.clientX;my=e.clientY;const h=hover;sel=h&&h!==sel?h:null});
+const mute=document.getElementById('mute');
+mute.addEventListener('click',()=>{muted=!muted;mute.textContent=muted?'Ton an':'Ton aus';mute.setAttribute('aria-pressed',muted)});
+prog();requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
