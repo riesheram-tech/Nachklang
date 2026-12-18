@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Nachklang</title>
-<meta name="claude:search" content="Startseite von Nachklang, einer Scrollytelling-Geschichte über das Verschwinden der 190 Brutvogelarten Hessens, erzählt von einer Amsel. Man wählt selbst eines von drei Kapiteln; darunter stehen Anleitung, Zahlen der Roten Liste, die Szenario-Regel, Gründe und alle Quellen der Vogelstimmen, die dieselbe Geschichte in je einer anderen Darstellungsform zeigen: Wellen, Schwärme und ein drittes, noch offenes Kapitel. Schwarzer Raum mit kleinen bewegten Vorschauen.">
+<meta name="claude:search" content="Startseite von Nachklang, einer Scrollytelling-Geschichte über das Verschwinden der 190 Brutvogelarten Hessens, erzählt von einer Amsel. Man wählt selbst eines von drei Kapiteln; darunter stehen Anleitung, Zahlen der Roten Liste, die Szenario-Regel, ein ausführlicher Hintergrund zu den Ursachen des Vogelsterbens in Europa, Deutschland und Hessen und alle Quellen der Vogelstimmen, die dieselbe Geschichte in je einer anderen Darstellungsform zeigen: Wellen, Schwärme und ein drittes, noch offenes Kapitel. Schwarzer Raum mit kleinen bewegten Vorschauen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,300&display=swap" rel="stylesheet">
 <style>
@@ -23,7 +23,7 @@ header{max-width:1240px;margin:0 auto;padding:clamp(48px,10vh,110px) max(4vw,16p
 h1{margin:0;font:italic 300 clamp(56px,9vw,112px)/1 Newsreader,Georgia,serif}
 header p{margin:18px auto 0;max-width:46ch;color:var(--dim)}
 </style>
-<header>
+<header id="top">
   <h1>Nachklang</h1>
   <p>Ich bin eine Amsel. Ich erzähle dir, wie es um mich herum leiser wurde. Dreimal, auf drei Arten. Wo willst du anfangen?</p>
 </header>
@@ -54,10 +54,11 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:0 16px 40px}
     <div><small>Kapitel 3</small><h2>Noch offen</h2><p>Die dritte Darstellungsform entsteht gerade.</p></div>
   </a>
 </main>
-<a class="more" href="#zuhoeren">Wie es funktioniert, worauf es beruht ↓</a>
+<div class="more-row"><a class="more" href="#zuhoeren">So hörst du zu ↓</a><a class="more" href="#hintergrund">Warum wird es stiller? ↓</a></div>
 
 <style>
-.more{display:block;width:max-content;margin:0 auto 72px;color:var(--dim);font-size:14px;text-decoration:none;border-bottom:1px solid rgba(235,232,226,.3);padding-bottom:2px}
+.more-row{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;margin:0 auto 72px}
+.more{display:block;width:max-content;color:var(--dim);font-size:14px;text-decoration:none;border-bottom:1px solid rgba(235,232,226,.3);padding-bottom:2px}
 .more:hover{color:var(--ink)}
 section{max-width:1240px;margin:0 auto;padding:72px max(4vw,16px);border-top:1px solid rgba(255,255,255,.1)}
 section h2{margin:0 0 12px;font:italic 300 clamp(32px,4.2vw,52px)/1.05 Newsreader,Georgia,serif;max-width:22ch}
@@ -107,6 +108,259 @@ section>p{margin:0 0 36px;max-width:62ch;color:var(--dim);font-size:17px}
   <div class="src">Quelle: Rote Liste der bestandsgefährdeten Brutvogelarten Hessens, 11. Fassung, HLNUG und HGON 2023</div>
 </section>
 
+<section id="hintergrund" class="hg" aria-labelledby="hg-title">
+  <style>
+  /* Hintergrund zum Vogelsterben. Formsprache angelehnt an orchestra.ai: große zentrierte Grotesk-Zeilen, flache Kreise, nummerierte Aufklapper, Pillen */
+  .hg{--slate:#2c4654;--slate2:#1c2c35;--card:#0d0f10;--line:rgba(255,255,255,.1);max-width:none;padding:0;border-top:1px solid var(--line)}
+  .hg h2,.hg h3{font-family:Inter,system-ui,sans-serif;font-style:normal;font-weight:400;letter-spacing:-.03em;color:var(--ink)}
+  .hg .c{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+  .hg .head{text-align:center;padding:120px 0 40px}
+  .hg .head h2{margin:0 auto;font-size:clamp(38px,5.2vw,68px);line-height:1;max-width:16ch}
+  .hg .head p{margin:22px auto 0;max-width:44ch;color:var(--dim);font-size:17px}
+  .hg .pill{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 14px;border-radius:99px;background:#16191b;color:var(--ink);font-size:13px;text-decoration:none;border:0;font-family:inherit;cursor:pointer}
+  .hg .pill.light{background:var(--ink);color:#000}
+  .hg .pill.num{background:#1d2124;color:var(--dim);min-width:40px;justify-content:center;padding:0 10px}
+  .hg .eyebrow{display:flex;gap:6px;justify-content:center;margin-bottom:22px}
+
+  /* 1 · Reihe aus Kreisen: jeder vierte fällt beim Scrollen heraus */
+  .row{position:relative;height:clamp(140px,16vw,220px);margin:30px 0 0;overflow:hidden}
+  .row i{position:absolute;top:0;width:clamp(110px,12.5vw,180px);aspect-ratio:1;border-radius:50%;background:var(--slate);will-change:transform,opacity;transition:background .6s}
+  .row i.me{background:var(--warm)}
+  .row-note{text-align:center;color:var(--dim);font-size:15px;max-width:46ch;margin:28px auto 0}
+
+  /* 2 · Maßstab: Europa, Deutschland, Hessen */
+  .scale{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;margin-top:110px}
+  .scale>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 26px 24px;display:flex;flex-direction:column}
+  .scale .where{display:flex;gap:6px;margin-bottom:46px}
+  .scale b{display:block;font-weight:400;letter-spacing:-.04em;font-size:clamp(54px,6vw,84px);line-height:.95;font-variant-numeric:tabular-nums}
+  .scale b small{font-size:.42em;letter-spacing:-.02em;margin-left:4px}
+  .scale p{margin:12px 0 0;color:var(--dim);font-size:15px}
+  .scale cite{margin-top:auto;padding-top:22px;font-style:normal;font-size:12px;color:rgba(235,232,226,.4)}
+
+  /* 3 · Punktematrix */
+  .matrix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end;margin-top:140px;padding-top:56px;border-top:1px solid var(--line)}
+  .matrix .big{font-size:clamp(72px,8.6vw,128px);line-height:.85;letter-spacing:-.06em;font-weight:400;font-variant-numeric:tabular-nums}
+  .matrix .big+p{margin:16px 0 0;color:var(--dim)}
+  .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:clamp(5px,.8vw,10px)}
+  .dots i{aspect-ratio:1;border-radius:50%;background:var(--slate);transition:background .5s,transform .5s}
+  .dots i.gone{background:#141a1d;transform:scale(.82)}
+  .quote{color:var(--ink);font-size:17px;line-height:1.5}
+  .quote:before{content:"“";display:block;font:300 64px/0.6 Newsreader,Georgia,serif;color:rgba(235,232,226,.35);margin-bottom:14px}
+  .quote span{display:block;margin-top:18px;color:var(--dim);font-size:13px}
+  .quote span:before{content:"";display:inline-block;width:24px;height:1px;background:currentColor;vertical-align:middle;margin-right:10px}
+
+  /* 4 · Ursachen als nummerierte Aufklapper */
+  .causes2{margin-top:150px}
+  .causes2 .head{padding-top:0}
+  .acc{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+  .acc li{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:background .3s}
+  .acc li.open{background:#111517}
+  .acc button.top{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:24px;align-items:center;padding:16px 18px;cursor:pointer}
+  .acc button.top:focus-visible{outline:2px solid #7fb6ff;outline-offset:-2px;border-radius:20px}
+  .acc .lbl{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .acc .lbl .pill:not(.num){font-size:15px;height:36px;padding:0 16px}
+  .acc .lbl .pill.num{height:36px}
+  .acc .sum{color:var(--dim);font-size:15px}
+  .acc .pm{width:34px;height:34px;border-radius:50%;background:#1d2124;display:grid;place-items:center;color:var(--ink);font-size:18px;transition:transform .3s}
+  .acc li.open .pm{transform:rotate(45deg)}
+  .acc .body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+  .acc li.open .body{grid-template-rows:1fr}
+  .acc .inner{overflow:hidden}
+  .acc .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:6px 18px 22px 18px}
+  .acc ul.facts{list-style:none;margin:0;padding:0}
+  .acc ul.facts li{all:unset;display:block;position:relative;padding:11px 0 11px 18px;border-bottom:1px solid var(--line);font-size:15px;color:var(--ink)}
+  .acc ul.facts li:before{content:"";position:absolute;left:2px;top:19px;width:6px;height:6px;border-radius:50%;background:var(--dim)}
+  .acc ul.facts li small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+  .acc .fig{background:#0a0c0d;border:1px solid var(--line);border-radius:16px;min-height:220px;display:flex;flex-direction:column}
+  .acc .fig canvas{display:block;width:100%;flex:1;min-height:180px}
+  .acc .who{display:flex;flex-wrap:wrap;gap:6px;padding:12px;border-top:1px solid var(--line);align-items:center}
+  .acc .who span{font-size:12px;color:var(--dim);margin-right:4px}
+  .play[aria-pressed=true]{background:var(--warm);color:#000}
+  .play:before{content:"▶";font-size:9px}
+  .play[aria-pressed=true]:before{content:"❚❚";font-size:8px;letter-spacing:-1px}
+
+  /* 5 · Kette */
+  .chain{margin-top:150px;text-align:center}
+  .chain ol{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0}
+  .chain ol li{display:flex;align-items:center}
+  .chain ol li+li:before{content:"";width:clamp(12px,2vw,30px);border-top:1px dashed rgba(235,232,226,.35);margin:0 6px}
+  .chain .node{padding:11px 15px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;white-space:nowrap;opacity:.25;transition:opacity .6s,background .6s,color .6s}
+  .chain .node.on{opacity:1}
+  .chain li:last-child .node.on{background:var(--warm);color:#000}
+  .chain p.note{color:var(--dim);max-width:52ch;margin:30px auto 0;font-size:15px}
+
+  /* 6 · Lichtblicke */
+  .hope2{margin-top:150px}
+  .hope2 .head{padding-top:0}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px}
+  .cards>div{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 22px 24px}
+  .cards .ic{width:38px;height:38px;border-radius:50%;background:#1d2124;display:grid;place-items:center;margin-bottom:44px}
+  .cards h3{margin:0 0 6px;font-size:18px;letter-spacing:-.01em}
+  .cards p{margin:0;color:var(--dim);font-size:14px}
+  .caveat{text-align:center;color:var(--dim);font-size:14px;max-width:56ch;margin:26px auto 0}
+
+  /* 7 · Abschluss-Panel */
+  .end{position:relative;margin:140px auto 110px;max-width:1240px;border-radius:28px;background:#0b1114;overflow:hidden;padding:110px 24px 250px;text-align:center}
+  .end h2,.end .btns{position:relative;z-index:1}
+  .end h2{margin:0 auto;font-size:clamp(34px,4.6vw,60px);line-height:1.02;max-width:18ch}
+  .end .btns{display:flex;gap:8px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+  .end .btns .pill{height:42px;padding:0 20px;font-size:15px}
+  .end i{position:absolute;bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;background:var(--slate)}
+
+  @media (max-width:760px){
+    .matrix{grid-template-columns:1fr}
+    .acc button.top{grid-template-columns:minmax(0,1fr) 34px}
+    .acc .sum{grid-column:1;grid-row:2}
+    .acc .cols{grid-template-columns:1fr}
+  }
+  </style>
+
+  <div class="c">
+    <div class="head">
+      <div class="eyebrow"><span class="pill">Hintergrund</span><span class="pill">Europa · Deutschland · Hessen</span></div>
+      <h2 id="hg-title">Es wird nicht nur bei mir stiller.</h2>
+      <p>Was die Amsel in Hessen hört, passiert in ganz Europa. Von vier Vögeln, die 1980 sangen, fehlt heute einer.</p>
+    </div>
+  </div>
+  <div class="row" id="hgRow" aria-hidden="true"></div>
+  <div class="c">
+    <p class="row-note">Ein Viertel weniger Vögel häufiger Arten in Europa seit 1980. Das sind rund 20 Millionen Vögel pro Jahr, die nicht mehr zurückkommen.</p>
+
+    <div class="scale" id="hgScale">
+      <div>
+        <div class="where"><span class="pill">Europa</span><span class="pill">1980–2017</span></div>
+        <b data-count="600" data-pre="−">−600<small>Mio.</small></b>
+        <p>Brutvögel weniger in der EU und Großbritannien. Haussperling, Schafstelze und Star machen allein fast die Hälfte des Verlusts aus.</p>
+        <cite>Burns et al. 2021, Ecology and Evolution</cite>
+      </div>
+      <div>
+        <div class="where"><span class="pill">Deutschland</span><span class="pill">1992–2016</span></div>
+        <b data-count="14" data-pre="−">−14<small>Mio.</small></b>
+        <p>Vögel weniger, die meisten auf dem Land. Rebhuhn und Kiebitz haben rund 90 Prozent ihrer Bestände verloren.</p>
+        <cite>Dachverband Deutscher Avifaunisten (DDA), Vögel in Deutschland</cite>
+      </div>
+      <div>
+        <div class="where"><span class="pill">Hessen</span><span class="pill">2014 → 2023</span></div>
+        <b data-count="55" data-suf="%">55<small>%</small></b>
+        <p>der Brutvogelarten stehen auf der Roten Liste. Neun Jahre zuvor waren es 49 Prozent. Die Liste wird länger, nicht kürzer.</p>
+        <cite>Rote Liste der Brutvögel Hessens, HLNUG und HGON 2023</cite>
+      </div>
+    </div>
+
+    <div class="matrix" id="hgMatrix">
+      <div>
+        <div class="eyebrow" style="justify-content:flex-start"><span class="pill">Feld und Wiese</span><span class="pill">Europa</span></div>
+        <div class="big" aria-label="minus 57 Prozent"><span id="hgBig">0</span>%</div>
+        <p>weniger Feldvögel seit 1980. Kein Lebensraum hat so viel verloren.</p>
+      </div>
+      <div class="dots" id="hgDots" role="img" aria-label="100 Punkte, 57 davon verblassen: Von 100 Feldvögeln des Jahres 1980 fehlen heute 57."></div>
+      <blockquote class="quote" style="margin:0">Die Intensivierung der Landwirtschaft, vor allem mehr Dünger und Pestizide pro Hektar, ist der stärkste Treiber des Rückgangs. Danach folgt die Erwärmung.<span>Rigal et al. 2023, PNAS. 170 Arten, 20.000 Orte, 28 Länder, 37 Jahre.</span></blockquote>
+    </div>
+
+    <div class="causes2">
+      <div class="head">
+        <div class="eyebrow"><span class="pill">Ursachen</span></div>
+        <h2>Warum es stiller wird.</h2>
+        <p>Fünf Gründe, die der Bericht zur Roten Liste Hessen und die großen europäischen Studien immer wieder nennen. Klick auf einen, um mehr zu sehen und die betroffenen Arten zu hören.</p>
+      </div>
+      <ol class="acc" id="hgAcc">
+        <li class="open">
+          <button class="top" aria-expanded="true"><span class="lbl"><span class="pill num">01</span><span class="pill">Felder ohne Platz</span></span><span class="sum">Mehr Dünger, mehr Gift, größere Schläge. Auf dem Acker bleibt kein Raum für ein Nest.</span><span class="pm" aria-hidden="true">+</span></button>
+          <div class="body"><div class="inner"><div class="cols">
+            <ul class="facts">
+              <li>Herbizide nehmen Wildkräuter und ihre Samen, Insektizide die Insekten. Beides fehlt als Futter.<small>Rote Liste Hessen 2023, S. 38</small></li>
+              <li>Zu viel Stickstoff lässt Felder dicht und hoch wachsen. Bodenbrüter finden keine Lücken mehr.<small>Rote Liste Hessen 2023, S. 36</small></li>
+              <li>Feldlerche und Wachtel rutschten 2023 in Hessen von der Vorwarnliste auf „gefährdet“.<small>Rote Liste Hessen 2023, S. 36</small></li>
+              <li>In Südhessen liegen ganze Felder unter Folie. Darunter brütet nichts.<small>Rote Liste Hessen 2023, S. 36</small></li>
+            </ul>
+            <div class="fig"><canvas data-fig="field" aria-hidden="true"></canvas><div class="who"><span>Hör rein:</span><button class="pill play" data-a="feldlerche" aria-pressed="false">Feldlerche</button><button class="pill play" data-a="rebhuhn" aria-pressed="false">Rebhuhn</button><button class="pill play" data-a="wachtel" aria-pressed="false">Wachtel</button></div></div>
+          </div></div></div>
+        </li>
+        <li>
+          <button class="top" aria-expanded="false"><span class="lbl"><span class="pill num">02</span><span class="pill">Wiesen, zu früh gemäht</span></span><span class="sum">Gemäht wird früher und öfter. Gelege am Boden werden einfach mit abgemäht.</span><span class="pm" aria-hidden="true">+</span></button>
+          <div class="body"><div class="inner"><div class="cols">
+            <ul class="facts">
+              <li>Der erste Schnitt kommt früher, oft folgen mehr als drei im Jahr. Für eine Brut bleibt keine Zeit.<small>Rote Liste Hessen 2023, S. 36 f.</small></li>
+              <li>Braunkehlchen, Wiesenpieper und Kiebitz leben in Hessen nur noch in Restbeständen und sind vom Aussterben bedroht.<small>Rote Liste Hessen 2023, S. 37</small></li>
+              <li>Vom Wiesenpieper gibt es in Hessen noch 300 bis 400 Paare, mit mehr als der Hälfte Verlust in kurzer Zeit.<small>Rote Liste Hessen 2023, Anhang</small></li>
+              <li>Feuchte Wiesen werden entwässert. Bundesweit fehlen Bekassine und Uferschnepfe mehr als die Hälfte ihrer Bestände.<small>DDA, Vögel in Deutschland</small></li>
+            </ul>
+            <div class="fig"><canvas data-fig="meadow" aria-hidden="true"></canvas><div class="who"><span>Hör rein:</span><button class="pill play" data-a="kiebitz" aria-pressed="false">Kiebitz</button><button class="pill play" data-a="braunkehlchen" aria-pressed="false">Braunkehlchen</button><button class="pill play" data-a="wiesenpieper" aria-pressed="false">Wiesenpieper</button></div></div>
+          </div></div></div>
+        </li>
+        <li>
+          <button class="top" aria-expanded="false"><span class="lbl"><span class="pill num">03</span><span class="pill">Weniger Insekten</span></span><span class="sum">Drei Viertel der Fluginsekten sind weg. Fast jedes Küken braucht sie als Futter.</span><span class="pm" aria-hidden="true">+</span></button>
+          <div class="body"><div class="inner"><div class="cols">
+            <ul class="facts">
+              <li>In 63 deutschen Schutzgebieten sank die Masse der Fluginsekten von 1989 bis 2016 um 76 Prozent, im Hochsommer um 82 Prozent.<small>Hallmann et al. 2017, PLOS ONE („Krefelder Studie“)</small></li>
+              <li>Auch Körnerfresser füttern ihre Jungen mit Insekten. Fehlen sie, verhungert die Brut.</li>
+              <li>Am stärksten gehen in Europa die Arten zurück, die sich von Insekten ernähren.<small>Rigal et al. 2023, PNAS</small></li>
+            </ul>
+            <div class="fig"><canvas data-fig="insects" aria-hidden="true"></canvas><div class="who"><span>Hör rein:</span><button class="pill play" data-a="rauchschwalbe" aria-pressed="false">Rauchschwalbe</button><button class="pill play" data-a="mehlschwalbe" aria-pressed="false">Mehlschwalbe</button><button class="pill play" data-a="neuntoeter" aria-pressed="false">Neuntöter</button></div></div>
+          </div></div></div>
+        </li>
+        <li>
+          <button class="top" aria-expanded="false"><span class="lbl"><span class="pill num">04</span><span class="pill">Trockenheit</span></span><span class="sum">Der Klimawandel trocknet Teiche, Bäche und Wälder aus. Schneller als erwartet.</span><span class="pm" aria-hidden="true">+</span></button>
+          <div class="body"><div class="inner"><div class="cols">
+            <ul class="facts">
+              <li>Grundwasser sinkt, flache Gewässer fallen trocken. Zwergtaucher, Teichrohrsänger und Rohrammer verlieren ihre Brutplätze.<small>Rote Liste Hessen 2023, S. 39</small></li>
+              <li>Wo kein Wasser mehr um das Nest steht, kommen Fuchs und Waschbär leichter heran.<small>Rote Liste Hessen 2023, S. 40</small></li>
+              <li>Über 58.000 Hektar Wald in Hessen haben sichtbar gelitten, fast alles Fichte. Der Tannenhäher fiel von „ungefährdet“ auf „stark gefährdet“.<small>Rote Liste Hessen 2023, S. 41</small></li>
+              <li>In Europa verloren Arten kühlerer Lebensräume 40 Prozent, wärmeliebende 18 Prozent.<small>Rigal et al. 2023, PNAS</small></li>
+            </ul>
+            <div class="fig"><canvas data-fig="dry" aria-hidden="true"></canvas><div class="who"><span>Hör rein:</span><button class="pill play" data-a="tannenhaeher" aria-pressed="false">Tannenhäher</button><button class="pill play" data-a="wasseramsel" aria-pressed="false">Wasseramsel</button><button class="pill play" data-a="zwergtaucher" aria-pressed="false">Zwergtaucher</button></div></div>
+          </div></div></div>
+        </li>
+        <li>
+          <button class="top" aria-expanded="false"><span class="lbl"><span class="pill num">05</span><span class="pill">Städte ohne Nischen</span></span><span class="sum">Versiegelte Flächen, Schottergärten, glatte Fassaden. Auch in der Stadt fehlen Plätze.</span><span class="pm" aria-hidden="true">+</span></button>
+          <div class="body"><div class="inner"><div class="cols">
+            <ul class="facts">
+              <li>Nachverdichtung, Versiegelung und Schottergärten verdrängen Türkentaube, Gartenrotschwanz, Bluthänfling und Stieglitz.<small>Rote Liste Hessen 2023, S. 42</small></li>
+              <li>Bei der energetischen Sanierung verschwinden Nischen, in denen Gebäudebrüter wie der Haussperling nisten.<small>Rote Liste Hessen 2023, S. 42</small></li>
+              <li>Glasscheiben töten weltweit jedes Jahr Millionen Vögel. Licht in der Nacht stört den Zug.<small>Rote Liste Hessen 2023, S. 42 ff.</small></li>
+            </ul>
+            <div class="fig"><canvas data-fig="city" aria-hidden="true"></canvas><div class="who"><span>Hör rein:</span><button class="pill play" data-a="tuerkentaube" aria-pressed="false">Türkentaube</button><button class="pill play" data-a="stieglitz" aria-pressed="false">Stieglitz</button><button class="pill play" data-a="haussperling" aria-pressed="false">Haussperling</button></div></div>
+          </div></div></div>
+        </li>
+      </ol>
+    </div>
+
+    <div class="chain" id="hgChain">
+      <div class="eyebrow"><span class="pill">Wie es zusammenhängt</span></div>
+      <h2 style="margin:0 auto;font-size:clamp(32px,4vw,52px);line-height:1.02;max-width:18ch">Es ist selten nur ein Grund.</h2>
+      <ol>
+        <li><span class="node">Dünger und Gift</span></li>
+        <li><span class="node">Weniger Wildkräuter</span></li>
+        <li><span class="node">Weniger Insekten</span></li>
+        <li><span class="node">Küken ohne Futter</span></li>
+        <li><span class="node">Weniger Brutpaare</span></li>
+        <li><span class="node">Stille</span></li>
+      </ol>
+      <p class="note">Die Ursachen greifen ineinander. Trockenheit verstärkt, was die Landnutzung angefangen hat. Deshalb trifft es Feld und Feuchtgebiet in Hessen am härtesten.</p>
+    </div>
+
+    <div class="hope2">
+      <div class="head">
+        <div class="eyebrow"><span class="pill">Lichtblicke</span></div>
+        <h2>Es geht auch andersherum.</h2>
+        <p>Wo gezielt geschützt wird, kommen Arten zurück. Die Rote Liste 2023 zeigt 25 Arten, denen es besser geht als 2014.</p>
+      </div>
+      <div class="cards">
+        <div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ebe8e2" stroke-width="1.5"><path d="M4 20c4-8 8-12 16-16M4 20h6M4 20v-6"/></svg></div><h3>Nester schützen</h3><p>Grauammer und Wachtelkönig haben sich dank Nestschutz und besserer Lebensräume erholt. Beide sind nicht mehr vom Aussterben bedroht.</p></div>
+        <div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ebe8e2" stroke-width="1.5"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg></div><h3>Wasser halten</h3><p>Im Bingenheimer Ried in der Wetterau brüten Löffel- und Knäkente wieder in hoher Dichte, dank Wassermanagement und Zäunen.</p></div>
+        <div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ebe8e2" stroke-width="1.5"><circle cx="12" cy="12" r="8"/><path d="M8 12l3 3 5-6"/></svg></div><h3>Wieder ungefährdet</h3><p>Eisvogel, Baumfalke und Haussperling gelten in Hessen wieder als ungefährdet.</p></div>
+        <div><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ebe8e2" stroke-width="1.5"><path d="M5 19h14M7 19V9l5-5 5 5v10"/></svg></div><h3>Gemeinsam auf dem Feld</h3><p>Wo Naturschutz, Landwirtschaft und Behörden zusammenarbeiten, halten sich Kiebitz, Rebhuhn und Braunkehlchen regional.</p></div>
+      </div>
+      <p class="caveat">Aber: Die Schutzprogramme sind noch nicht groß genug, um den Trend im ganzen Land umzukehren. (Rote Liste Hessen 2023, S. 38)</p>
+    </div>
+  </div>
+
+  <div class="c"><div class="end" id="hgEnd">
+    <h2>Hör hin, bevor es still ist.</h2>
+    <div class="btns"><a class="pill light" href="#top">Zu den Kapiteln ↑</a><a class="pill" href="#quellen">Alle Quellen ↓</a></div>
+  </div></div>
+</section>
+
 <section id="szenario">
   <style>
   .tl{position:relative;height:64px;margin:8px 0 28px}
@@ -127,25 +381,6 @@ section>p{margin:0 0 36px;max-width:62ch;color:var(--dim);font-size:17px}
   </div>
 </section>
 
-<section id="warum">
-  <style>
-  .causes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;border-radius:12px;overflow:hidden}
-  .causes div{background:#0b0b0b;padding:22px}
-  .causes b{display:block;font-weight:500;margin-bottom:4px}
-  .causes span{color:var(--dim);font-size:15px}
-  .hope{margin-top:36px;padding-left:18px;border-left:2px solid #7ee0c8;max-width:62ch;color:var(--dim)}
-  .hope b{color:var(--ink);font-weight:500}
-  </style>
-  <h2>Warum es stiller wird</h2>
-  <p>Erst nach dem Zuhören, wenn du willst. Der Bericht zur Roten Liste nennt vor allem diese Gründe:</p>
-  <div class="causes">
-    <div><b>Felder ohne Platz</b><span>Intensive Landwirtschaft, zu viel Stickstoff, Folien über den Äckern. Die Feldlerche hat sich in 25 Jahren mehr als halbiert.</span></div>
-    <div><b>Wiesen, die zu früh gemäht werden</b><span>Gelege am Boden werden ausgemäht, feuchte Wiesen fehlen. Darunter leidet zum Beispiel der Kiebitz.</span></div>
-    <div><b>Städte ohne Nischen</b><span>Versiegelung, Schottergärten und sanierte Fassaden nehmen Türkentaube, Gartenrotschwanz und Stieglitz ihre Plätze.</span></div>
-    <div><b>Trockenheit</b><span>Der Klimawandel trifft Wald- und Gewässerarten, die ohnehin selten sind: Auen fallen trocken, Wälder sterben.</span></div>
-  </div>
-  <p class="hope"><b>Es geht auch andersherum.</b> Wo Naturschutz, Landwirtschaft und Behörden zusammenarbeiten, erholen sich Kiebitz, Rebhuhn, Braunkehlchen und Grauammer regional wieder.</p>
-</section>
 
 <section id="quellen">
   <style>
@@ -162,6 +397,13 @@ section>p{margin:0 0 36px;max-width:62ch;color:var(--dim);font-size:17px}
   <p>Alle 190 Stimmen sind echte Aufnahmen von Menschen, die mit Mikrofon draußen waren. Sie stehen auf xeno-canto unter Creative-Commons-Lizenz. Für die Kapitel wurden sie gekürzt, entrauscht und in der Lautstärke angeglichen.</p>
   <details><summary>Alle Aufnahmen mit Namen und Lizenz</summary><ul id="cred"></ul></details>
   <details><summary>Daten</summary><p style="color:var(--dim);margin:12px 0 0;max-width:62ch">Rote Liste der bestandsgefährdeten Brutvogelarten Hessens, 11. Fassung (HLNUG, HGON, 2023): Gefährdungskategorie, Häufigkeitsklasse und 25-Jahres-Trend jeder Art. Familien sind volkstümlich zusammengefasst; die Zahl der Punkte folgt der Häufigkeitsklasse, nicht der genauen Zahl der Brutpaare.</p></details>
+  <details><summary>Hintergrund zum Vogelsterben</summary><ul style="color:var(--dim);margin:12px 0 0;max-width:72ch;font-size:14px;padding-left:18px">
+    <li>HLNUG &amp; HGON (2023): Rote Liste der bestandsgefährdeten Brutvogelarten Hessens, 11. Fassung, Kap. 6 und 7 (Bilanz, Ursachen). <a href="https://www.hlnug.de/fileadmin/user_upload/HLNUG_RL_Brutvoegel_innen_231220_Web.pdf">PDF</a></li>
+    <li>Rigal, S. et al. (2023): Farmland practices are driving bird population decline across Europe. PNAS 120(21). <a href="https://www.cnrs.fr/en/node/7688">Zusammenfassung CNRS</a></li>
+    <li>Burns, F. et al. (2021): Abundance decline in the avifauna of the European Union reveals cross-continental similarities in biodiversity change. Ecology and Evolution 11(23). <a href="https://datazone.birdlife.org/sowb/casestudy/breeding-bird-abundance-in-the-eu-has-declined-by-17-19-since-1980">BirdLife</a></li>
+    <li>DDA: Vögel in Deutschland, Übersichten zur Bestandssituation (2020), berichtet in <a href="https://www.spektrum.de/news/deutschland-verliert-weiterhin-millionen-voegel/1703540">Spektrum der Wissenschaft</a>.</li>
+    <li>Hallmann, C. et al. (2017): More than 75 percent decline over 27 years in total flying insect biomass in protected areas. PLOS ONE. <a href="https://www.bundesumweltministerium.de/faq/was-steht-in-der-krefelder-studie/">BMUV-Zusammenfassung</a></li>
+  </ul></details>
   <div class="about"><b>„Wir haben eine Welt gebaut, die nur noch für uns funktioniert.“</b>Nachklang ist ein Semesterprojekt von Maria im Kurs Informationsdesign zum Thema Transformation, Wintersemester 2026/27.</div>
 </section>
 <footer>Nachklang · Kopfhörer auf</footer>
@@ -204,6 +446,88 @@ document.getElementById('key').innerHTML=C.map(c=>`<li><i style="background:${c[
 const CR=[["Alpenbirkenzeisig","646274","Mr Mark Shorten","BY-NC-SA 4.0"],["Amsel","1197589","Amselforscher","BY-NC-SA 4.0"],["Amsel (zweite Stimme)","1197589","Amselforscher","BY-NC-SA 4.0"],["Auerhuhn","1161513","Aku Kalliomäki","BY-NC-SA 4.0"],["Bachstelze","659807","Micha Luhn","BY-NC-SA 4.0"],["Baumfalke","652042","Lukas Pelikan","BY-NC-SA 4.0"],["Baumpieper","649140","Markus Jacobs","BY-NC-SA 4.0"],["Bekassine","922572","Markus Jacobs","BY-NC-SA 4.0"],["Beutelmeise","902668","Stephan Risch","BY-NC-SA 4.0"],["Bienenfresser","817048","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Birkhuhn","1165128","Zsombor Károlyi","BY-NC-SA 4.0"],["Blaukehlchen","899983","Jörgen Pisch","BY-NC-SA 4.0"],["Blaumeise","1103110","Jens Schöller","BY-NC-SA 4.0"],["Blauracke","903182","Stanislas Wroza","BY-NC-SA 4.0"],["Bluthänfling","666347","Bastian Forkel","BY-NC-SA 4.0"],["Blässhuhn","1097651","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Brachpieper","1151536","András Schmidt","BY-NC-SA 4.0"],["Brachvogel","379284","Timo Schnabel","BY-NC-SA 4.0"],["Braunkehlchen","915278","Kalle Nibbenhagen","BY-NC-SA 4.0"],["Buchfink","1138259","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Buntspecht","1091736","Jens Schöller","BY-NC-SA 4.0"],["Dohle","786964","Johannes Worona","BY-NC-SA 4.0"],["Dorngrasmücke","1100250","Kalle Nibbenhagen","BY-NC-SA 4.0"],["Drosselrohrsänger","1135472","Jens Schöller","BY-NC-SA 4.0"],["Eichelhäher","1075235","Lars Lachmann","BY-NC-SA 4.0"],["Eisvogel","581603","Regina Eidner","BY-NC-SA 4.0"],["Elster","1043581","Johannes Worona","BY-NC-SA 4.0"],["Erlenzeisig","453138","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Feldlerche","1094212","Jens Schöller","BY-NC-SA 4.0"],["Feldschwirl","1103085","Jens Schöller","BY-NC-SA 4.0"],["Feldsperling","1133464","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Fichtenkreuzschnabel","1190225","Lars Edenius","BY-NC-SA 4.0"],["Fischadler","573484","Manuel Grosselet","BY-NC-SA 4.0"],["Fitis","1187288","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Flussregenpfeifer","1106059","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Flussseeschwalbe","143034","Golo Peters","BY-NC-SA 3.0"],["Flussuferläufer","1189226","Rojin Maharjan","BY-NC-SA 4.0"],["Gartenbaumläufer","700488","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Gartengrasmücke","932071","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Gartenrotschwanz","809079","Regina Eidner","BY-NC-SA 4.0"],["Gebirgsstelze","787396","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Gelbspötter","729299","Bastian Forkel","BY-NC-SA 4.0"],["Gimpel","377651","Timo Schnabel","BY-NC-SA 4.0"],["Girlitz","1139049","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Goldammer","1104717","Jens Schöller","BY-NC-SA 4.0"],["Grauammer","650751","Stephan Risch","BY-NC-SA 4.0"],["Graugans","1103968","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Graureiher","741306","NEVILLE MADON","BY-NC-SA 4.0"],["Grauschnäpper","802883","Lars Edenius","BY-NC-SA 4.0"],["Grauspecht","1105440","Andrea Meltzer","BY-NC-SA 4.0"],["Grünfink","380224","Timo Schnabel","BY-NC-SA 4.0"],["Grünspecht","795519","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Gänsesäger","1168283","Stanislas Wroza","BY-NC-SA 4.0"],["Habicht","1075227","Lars Lachmann","BY-NC-SA 4.0"],["Halsbandschnäpper","655679","W. Agster","BY-NC-SA 4.0"],["Haselhuhn","1106347","Lars Edenius","BY-NC-SA 4.0"],["Haubenlerche","1134794","Stanislas Wroza","BY-NC-SA 4.0"],["Haubenmeise","380214","Timo Schnabel","BY-NC-SA 4.0"],["Haubentaucher","1134998","Stanislas Wroza","BY-NC-SA 4.0"],["Hausrotschwanz","1093156","Jens Schöller","BY-NC-SA 4.0"],["Haussperling","1096343","Johannes Worona","BY-NC-SA 4.0"],["Heckenbraunelle","983181","Jorge Leitão","BY-NC-SA 4.0"],["Heidelerche","1105466","Jens Schöller","BY-NC-SA 4.0"],["Heringsmöwe","734575","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Hohltaube","1138083","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Höckerschwan","797609","Jorge Leitão","BY-NC-SA 4.0"],["Kampfläufer","1190953","Petter Westberg","BY-NC-SA 4.0"],["Karmingimpel","845029","Lukas Thiess","BY-NC-SA 4.0"],["Kernbeißer","363825","Timo Schnabel","BY-NC-SA 4.0"],["Kiebitz","1094240","Jens Schöller","BY-NC-SA 4.0"],["Klappergrasmücke","1006515","Franck Hollander","BY-NC-SA 4.0"],["Kleiber","1185222","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Kleinspecht","550870","Markus Jacobs","BY-NC-SA 4.0"],["Kleinsumpfhuhn","1106816","Jonas Olson","BY-NC-SA 4.0"],["Knäkente","715889","brickegickel","BY-NC-SA 4.0"],["Kohlmeise","1091980","Jens Schöller","BY-NC-SA 4.0"],["Kolbenente","404318","Pascal Christe","BY-NC-SA 4.0"],["Kolkrabe","929702","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Kormoran","921160","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Kornweihe","973843","Robin et Julien SOURIOU","BY-NC-SA 4.0"],["Krickente","1168469","Stanislas Wroza","BY-NC-SA 4.0"],["Kuckuck","421042","Sonnenburg","BY-NC-SA 4.0"],["Lachmöwe","637819","Regina Eidner","BY-NC-SA 4.0"],["Löffelente","501879","Olivier SWIFT","BY-NC-SA 4.0"],["Mauersegler","577759","Annette Hamann","BY-NC-SA 4.0"],["Mehlschwalbe","1175786","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Misteldrossel","782761","brickegickel","BY-NC-SA 4.0"],["Mittelmeermöwe","831804","Johannes Dag Mayer","BY-NC-SA 4.0"],["Mittelspecht","999134","Lars","BY-NC-SA 4.0"],["Mäusebussard","1019332","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Mönchsgrasmücke","1198755","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Nachtigall","1106212","Jens Schöller","BY-NC-SA 4.0"],["Nachtreiher","1160373","Matthias Keller","BY 4.0"],["Nachtschwalbe","359355","Franz Lindinger","BY-NC-SA 4.0"],["Neuntöter","799948","Franck Hollander","BY-NC-SA 4.0"],["Orpheusspötter","654671","Lukas Thiess","BY-NC-SA 4.0"],["Ortolan","648861","Markus Jacobs","BY-NC-SA 4.0"],["Pirol","660616","brickegickel","BY-NC-SA 4.0"],["Purpurreiher","1195201","MILLON Xavier","BY-NC-SA 4.0"],["Rabenkrähe","530807","Jarek Matusiak","BY-NC-SA 4.0"],["Raubwürger","1197482","Petter Westberg","BY-NC-SA 4.0"],["Rauchschwalbe","1043386","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Raufußkauz","1097665","Dag Österlund","BY-NC-SA 4.0"],["Rebhuhn","508594","Mathieu Waldeck","BY-NC-SA 4.0"],["Reiherente","1085464","Timo Roeke","BY-NC-SA 4.0"],["Ringdrossel","309783","Johannes Honold","BY-NC-SA 4.0"],["Ringeltaube","380502","Timo Schnabel","BY-NC-SA 4.0"],["Rohrammer","1186213","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Rohrdommel","981988","Stanley Baldauf","BY-NC-SA 4.0"],["Rohrschwirl","1145616","Manuel Grosselet","BY-NC-SA 4.0"],["Rohrweihe","608661","Jarek Matusiak","BY-NC-SA 4.0"],["Rothalstaucher","1168814","Stanislas Wroza","BY-NC-SA 4.0"],["Rothuhn","1173295","David Darrell-Lambert","BY-NC-SA 4.0"],["Rotkehlchen","1097262","Jens Schöller","BY-NC-SA 4.0"],["Rotkopfwürger","1161107","João Ferreira Tomás","BY-NC-SA 4.0"],["Rotmilan","891740","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Saatkrähe","1103175","Jens Schöller","BY-NC-SA 4.0"],["Schilfrohrsänger","694960","Jens Schöller","BY-NC-SA 4.0"],["Schlagschwirl","845032","Lukas Thiess","BY-NC-SA 4.0"],["Schlangenadler","727570","Leconte Michel","BY-NC-SA 4.0"],["Schleiereule","1084375","Lars Burnus","BY-NC-SA 4.0"],["Schnatterente","679027","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Schwanzmeise","645359","Regina Eidner","BY-NC-SA 4.0"],["Schwarzhalstaucher","376211","Ralf Wendt","BY-NC-SA 4.0"],["Schwarzkehlchen","714344","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Schwarzmilan","1106035","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Schwarzspecht","780031","Markus Jacobs","BY-NC-SA 4.0"],["Schwarzstirnwürger","904703","David Darrell-Lambert","BY-NC-SA 4.0"],["Schwarzstorch","254678","Jarek Matusiak","BY-NC-SA 4.0"],["Singdrossel","1185218","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Sommergoldhähnchen","1104729","Jens Schöller","BY-NC-SA 4.0"],["Sperber","721201","Franz Lindinger","BY-NC-SA 4.0"],["Sperlingskauz","1058371","Lars Edenius","BY-NC-SA 4.0"],["Spießente","1167242","Stanislas Wroza","BY-NC-SA 4.0"],["Star","1092225","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Steinkauz","815734","Franz Lindinger","BY-NC-SA 4.0"],["Steinrötel","1137660","Xavier Riera","BY-NC-SA 4.0"],["Steinschmätzer","911965","Leo","BY-NC-SA 4.0"],["Steinsperling","1097861","Stanislas Wroza","BY-NC-SA 4.0"],["Steppenmöwe","508259","Paul Ehlers","BY-NC-SA 4.0"],["Stieglitz","685910","W. Agster","BY-NC-SA 4.0"],["Stockente","433108","Aladdin","BY-NC-SA 4.0"],["Sumpfmeise","983198","Jorge Leitão","BY-NC-SA 4.0"],["Sumpfohreule","1166000","Mike Douglas","BY-NC-SA 4.0"],["Sumpfrohrsänger","1073280","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Tafelente","797798","Alan Dalton","BY-NC-SA 4.0"],["Tannenhäher","433477","Lukas Thiess","BY-NC-SA 4.0"],["Tannenmeise","1092922","Jens Schöller","BY-NC-SA 4.0"],["Teichhuhn","912011","Bastian Forkel","BY-NC-SA 4.0"],["Teichrohrsänger","1137304","Jens Schöller","BY-NC-SA 4.0"],["Trauerschnäpper","803606","Chèvremont Fabian","BY-NC-SA 4.0"],["Trauerseeschwalbe","731269","brickegickel","BY-NC-SA 4.0"],["Triel","1177881","Alessandro Ghiggi","BY-NC-SA 4.0"],["Turmfalke","1158092","Johannes Dag Mayer","BY-NC-SA 4.0"],["Turteltaube","664104","Markus Jacobs","BY-NC-SA 4.0"],["Tüpfelsumpfhuhn","413438","Regina Eidner","BY-NC-SA 4.0"],["Türkentaube","378736","Timo Schnabel","BY-NC-SA 4.0"],["Uferschnepfe","1094250","Jens Schöller","BY-NC-SA 4.0"],["Uferschwalbe","826721","Esperanza Poveda","BY-NC-SA 4.0"],["Uhu","779442","Stephan Börnecke","BY-NC-SA 4.0"],["Wacholderdrossel","174409","Michele Peron","BY-NC-SA 4.0"],["Wachtel","1080006","Jochen Völlm","BY-NC-SA 4.0"],["Wachtelkönig","741318","Tim Korschefsky","BY-NC-SA 4.0"],["Waldbaumläufer","591238","Jarek Matusiak","BY-NC-SA 4.0"],["Waldkauz","973967","Jakob Neuenschwander","BY-NC-SA 4.0"],["Waldlaubsänger","1200277","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Waldohreule","737571","W. Agster","BY-NC-SA 4.0"],["Waldschnepfe","1151784","Aku Kalliomäki","BY-NC-SA 4.0"],["Waldwasserläufer","488381","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Wanderfalke","133325","Lars Lachmann","BY-NC-SA 3.0"],["Wasseramsel","464807","Jorge Leitão","BY-NC-SA 4.0"],["Wasserralle","911217","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"],["Weidenmeise","1011010","Stephan Börnecke","BY-NC-SA 4.0"],["Weißstorch","833263","Johannes Dag Mayer","BY-NC-SA 4.0"],["Wendehals","919143","Markus Jacobs","BY-NC-SA 4.0"],["Wespenbussard","1027226","Mathieu Franzkeit","BY-NC-SA 4.0"],["Wiedehopf","917761","Regina Eidner","BY-NC-SA 4.0"],["Wiesenpieper","428856","Lukas Thiess","BY-NC-SA 4.0"],["Wiesenschafstelze","758573","W. Agster","BY-NC-SA 4.0"],["Wiesenweihe","1075280","Stanislas Wroza","BY-NC-SA 4.0"],["Wintergoldhähnchen","384549","Timo Schnabel","BY-NC-SA 4.0"],["Würgfalke","1094307","András Schmidt","BY-NC-SA 4.0"],["Zaunammer","736869","Lukas Thiess","BY-NC-SA 4.0"],["Zaunkönig","1075414","Lars Lachmann","BY-NC-SA 4.0"],["Zilpzalp","1103429","Jens Schöller","BY-NC-SA 4.0"],["Zippammer","1174798","Bo Shunqi 薄顺奇","BY-NC-SA 4.0"],["Zwergdommel","798942","Bastian Forkel","BY-NC-SA 4.0"],["Zwergohreule","662016","Lukas Thiess","BY-NC-SA 4.0"],["Zwergseeschwalbe","910272","brickegickel","BY-NC-SA 4.0"],["Zwergsumpfhuhn","1185102","Sébastien Reeber","BY-NC-SA 4.0"],["Zwergtaucher","1093939","Beatrix Saadi-Varchmin","BY-NC-SA 4.0"]];
 const esc=t=>String(t).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 document.getElementById('cred').innerHTML=CR.map(([n,xc,who,lic])=>`<li><b>${esc(n)}</b> · ${esc(who)} · <a href="https://xeno-canto.org/${esc(xc)}">XC${esc(xc)}</a> · CC ${esc(lic)}</li>`).join('');
+}
+</script>
+<script>
+{
+/* Hintergrund: Kreisreihe, Zähler, Punktematrix, Aufklapper, kleine Grafiken, Kette, Stimmen */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,TAU=Math.PI*2;
+const prog=el=>{const r=el.getBoundingClientRect(),h=innerHeight;return Math.max(0,Math.min(1,(h-r.top)/(h+r.height)))};
+const once=(el,fn,th=.35)=>{if(RM){fn();return}const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){fn();io.disconnect()}}),{threshold:th});io.observe(el)};
+
+/* 1 · Reihe: 12 Kreise, jeder vierte fällt beim Scrollen nach unten weg; die Amsel bleibt hell in der Mitte */
+const row=document.getElementById('hgRow'),N=12,fall=[1,5,9];
+for(let i=0;i<N;i++){const c=document.createElement('i');if(i===6)c.className='me';row.appendChild(c)}
+const circles=[...row.children];
+function layoutRow(){const w=row.clientWidth,d=circles[0].offsetWidth,step=d*1.02,start=w/2-6*step-d/2;
+  const p=RM?1:Math.max(0,Math.min(1,(prog(row)-.35)/.3));
+  circles.forEach((c,i)=>{const k=fall.indexOf(i),x=start+i*step;
+    if(k<0){c.style.transform=`translateX(${x}px)`;return}
+    const q=Math.max(0,Math.min(1,p*1.6-k*.3));c.style.transform=`translateX(${x}px) translateY(${q*q*d*1.3}px)`;c.style.opacity=1-q})}
+
+/* 2 · Zähler */
+document.querySelectorAll('#hgScale b[data-count]').forEach(b=>{const n=+b.dataset.count,pre=b.dataset.pre||'',unit=b.querySelector('small').outerHTML;
+  once(b,()=>{const t0=performance.now();const f=t=>{const k=Math.min(1,(t-t0)/1400),v=Math.round(n*(1-Math.pow(1-k,3)));b.innerHTML=pre+v.toLocaleString('de-DE')+unit;if(k<1)requestAnimationFrame(f)};RM?b.innerHTML=pre+n+unit:requestAnimationFrame(f)})});
+
+/* 3 · Punktematrix: 57 von 100 verblassen nacheinander */
+const dots=document.getElementById('hgDots'),big=document.getElementById('hgBig');
+for(let i=0;i<100;i++)dots.appendChild(document.createElement('i'));
+const order=[...Array(100).keys()].slice(43).reverse();
+once(dots,()=>{order.forEach((d,j)=>setTimeout(()=>{dots.children[d].className='gone';big.textContent='−'+(j+1)},RM?0:j*28))});
+
+/* 4 · Aufklapper */
+const acc=document.getElementById('hgAcc');
+acc.querySelectorAll(':scope>li>button.top').forEach(btn=>btn.addEventListener('click',()=>{
+  const li=btn.parentElement,open=!li.classList.contains('open');
+  acc.querySelectorAll(':scope>li').forEach(x=>{x.classList.remove('open');x.querySelector('button.top').setAttribute('aria-expanded','false')});
+  if(open){li.classList.add('open');btn.setAttribute('aria-expanded','true')}}));
+
+/* kleine Grafiken je Ursache, gleiche Formsprache: flache Kreise */
+const SL='44,70,84',WM='255,243,220';
+const figs=[...document.querySelectorAll('canvas[data-fig]')].map(cv=>{const f={cv,ctx:cv.getContext('2d'),k:cv.dataset.fig};
+  const fit=()=>{const d=Math.min(devicePixelRatio||1,2);f.w=cv.clientWidth;f.h=cv.clientHeight;cv.width=f.w*d;cv.height=f.h*d;f.ctx.setTransform(d,0,0,d,0,0);if(RM)drawFig(f,2)};new ResizeObserver(fit).observe(cv);fit();return f});
+const circ=(c,x,y,r,col,a=1)=>{c.fillStyle=`rgba(${col},${a})`;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()};
+function drawFig(f,t){const{ctx:c,w,h,k}=f;if(!w)return;c.clearRect(0,0,w,h);
+  const cyc=(t*.12)%1,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  if(k==='field'){/* bunte Feldflur aus Kreisen wird zu gleichförmigen Reihen */
+    const cols=14,rows=5,p=ease(Math.min(1,Math.max(0,(Math.sin(t*.5)+1)/2*1.3-.15)));
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const x=(i+.5)*w/cols,y=h*.18+j*h*.15,s=Math.sin(i*12.9+j*78.2)*43758.5%1,wild=Math.abs(s)>.55;
+      const r=Math.min(w/cols,h*.15)*.32;if(wild){circ(c,x,y,r*(1-p),WM,.9*(1-p))}else circ(c,x,y,r,SL,1)}}
+  if(k==='meadow'){/* Mähbalken läuft über Gelege */
+    const x0=w*.08+cyc*w*.84;c.fillStyle=`rgba(${SL},.35)`;c.fillRect(x0,h*.15,w*.92-x0,h*.55);
+    for(let i=0;i<9;i++){const x=w*(.12+i*.095),y=h*.42+Math.sin(i*2.1)*h*.12,on=x>x0;circ(c,x,y,7,on?WM:'60,60,60',on?1:.6)}
+    c.strokeStyle='rgba(235,232,226,.7)';c.lineWidth=2;c.beginPath();c.moveTo(x0,h*.1);c.lineTo(x0,h*.75);c.stroke();
+    c.fillStyle='rgba(235,232,226,.5)';c.font='12px Inter,sans-serif';c.fillText('erster Schnitt',Math.min(x0+8,w-90),h*.85)}
+  if(k==='insects'){/* 100 Punkte, 76 verlöschen */
+    const n=100,p=(Math.sin(t*.45)+1)/2;for(let i=0;i<n;i++){const a=i*2.399,rr=Math.sqrt(i/n)*Math.min(w,h)*.42,x=w/2+Math.cos(a+t*.08)*rr,y=h/2+Math.sin(a+t*.08)*rr*.8,gone=i>=24&&(i-24)/76<p;circ(c,x,y,2.6,gone?'60,60,60':WM,gone?.35:.95)}
+    c.fillStyle='rgba(235,232,226,.6)';c.font='12px Inter,sans-serif';c.fillText(`Fluginsekten: −${Math.round(p*76)} %`,12,h-12)}
+  if(k==='dry'){/* ein Teich schrumpft, die Vögel daran rücken weg */
+    const p=(Math.sin(t*.4)+1)/2,R=Math.min(w,h)*(.36-.22*p);c.fillStyle=`rgba(${SL},1)`;c.beginPath();c.ellipse(w/2,h/2,R*1.5,R,0,0,TAU);c.fill();
+    c.strokeStyle='rgba(235,232,226,.18)';c.setLineDash([3,5]);c.beginPath();c.ellipse(w/2,h/2,Math.min(w,h)*.54,Math.min(w,h)*.36,0,0,TAU);c.stroke();c.setLineDash([]);
+    for(let i=0;i<7;i++){const a=i/7*TAU+.3,keep=i<7-Math.round(p*4);circ(c,w/2+Math.cos(a)*(R*1.5+10),h/2+Math.sin(a)*(R+10),5,keep?WM:'60,60,60',keep?1:.4)}}
+  if(k==='city'){/* Häuser mit Nischen; Nischen schließen sich */
+    const p=(Math.sin(t*.4)+1)/2,bw=w/6;for(let b=0;b<5;b++){const hh=h*(.45+.08*((b*7)%3)),x=bw*.5+b*bw,y=h*.88-hh;c.fillStyle=`rgba(${SL},1)`;c.fillRect(x+4,y,bw-8,hh);
+      for(let n=0;n<3;n++){const open=(b*3+n)/15>p;circ(c,x+bw/2,y+18+n*hh/3.4,open?5:0.1,open?WM:SL,1)}}
+    c.fillStyle='rgba(235,232,226,.25)';c.fillRect(0,h*.88,w,1)}}
+
+/* 5 · Kette leuchtet beim Scrollen Glied für Glied auf */
+const chain=document.getElementById('hgChain'),nodes=[...chain.querySelectorAll('.node')];
+function chainStep(){const p=RM?1:Math.max(0,Math.min(1,(prog(chain)-.25)/.35));nodes.forEach((n,i)=>n.classList.toggle('on',i<=p*nodes.length-.01||RM))}
+
+/* 7 · Halbkreise im Abschluss-Panel */
+const end=document.getElementById('hgEnd');[[-.02,.2],[.16,.11],[.31,.28],[.56,.1],[.72,.25],[.96,.15]].forEach(([x,s])=>{const i=document.createElement('i');i.style.left=(x*100)+'%';i.style.width=(s*100)+'%';i.style.aspectRatio='2/1';i.style.transform='translateX(-50%)';end.appendChild(i)});
+
+/* Stimmen */
+let cur=null,curBtn=null;
+document.querySelectorAll('.hg .play').forEach(b=>b.addEventListener('click',()=>{
+  if(curBtn===b){cur.pause();b.setAttribute('aria-pressed','false');cur=curBtn=null;return}
+  if(cur){cur.pause();curBtn.setAttribute('aria-pressed','false')}
+  cur=new Audio('audio/'+b.dataset.a+'.mp3');curBtn=b;b.setAttribute('aria-pressed','true');cur.play().catch(()=>{});
+  cur.addEventListener('ended',()=>{b.setAttribute('aria-pressed','false');if(curBtn===b)cur=curBtn=null})}));
+
+function frame(ms){const t=ms/1000;layoutRow();chainStep();figs.forEach(f=>{if(f.cv.offsetParent&&f.cv.closest('li.open'))drawFig(f,t)});if(!RM)requestAnimationFrame(frame)}
+if(RM){layoutRow();chainStep();figs.forEach(f=>drawFig(f,2))}else requestAnimationFrame(frame);
+addEventListener('resize',layoutRow);
 }
 </script>
 </body>
